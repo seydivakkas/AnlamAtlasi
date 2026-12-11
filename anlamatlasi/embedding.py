@@ -8,6 +8,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from threading import RLock
 
+from .performance import record
+
 PROMPTS = {"plain", "query", "document", "sts", "classification", "clustering"}
 
 
@@ -81,6 +83,7 @@ class Engine:
                 return
             if not self.settings.allow_custom_code:
                 raise EmbeddingError("REVIEW_LOCAL_MODEL_CODE_AND_EXPLICITLY_ENABLE")
+            load_start = time.perf_counter()
             self.identity = fingerprint(self.settings.path)
             os.environ["HF_HUB_OFFLINE"] = "1"
             os.environ["TRANSFORMERS_OFFLINE"] = "1"
@@ -99,6 +102,7 @@ class Engine:
             model.max_seq_length = self.settings.max_tokens
             model.eval()
             self.model = model
+            record("model_load",time.perf_counter()-load_start,device=self.device,status="ok")
 
     def encode(self, texts, prompt="sts"):
         import numpy as np
@@ -128,6 +132,7 @@ class Engine:
                     result = validate_vectors(np.load(path, allow_pickle=False), len(texts))
                     self.telemetry = {"cache_hit": True, "elapsed_s": time.perf_counter()-start,
                                       "count": len(texts), "device": self.device}
+                    record("embedding_cache",self.telemetry["elapsed_s"],len(texts),device=self.device,cache_hit=True,status="ok")
                     return result
                 except (ValueError, OSError, EmbeddingError):
                     pass
@@ -142,6 +147,7 @@ class Engine:
             self.telemetry = {"cache_hit": False, "elapsed_s": time.perf_counter()-start,
                               "count": len(texts), "device": self.device,
                               "peak_vram_bytes": torch.cuda.max_memory_allocated() if self.device == "cuda" else None}
+            record("embedding",self.telemetry["elapsed_s"],len(texts),device=self.device,cache_hit=False,peak_vram_bytes=self.telemetry["peak_vram_bytes"],status="ok")
             if path:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 with tempfile.NamedTemporaryFile(dir=path.parent, suffix=".npy", delete=False) as stream:

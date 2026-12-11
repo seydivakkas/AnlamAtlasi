@@ -1,0 +1,9 @@
+[
+  {
+    "id": "F45",
+    "workspace": "Sistem ve Performans",
+    "control": "Donanım ölçümünü yenile / ölçüm geçmişi / CSV",
+    "handler": "hardware_snapshot / history",
+    "test": "test_panel"
+  }
+]

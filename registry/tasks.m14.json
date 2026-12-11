@@ -1,0 +1,86 @@
+[
+  {
+    "id": "M14.01",
+    "title": "Hardware discovery",
+    "dependencies": [
+      "M13.15"
+    ]
+  },
+  {
+    "id": "M14.02",
+    "title": "CPU",
+    "dependencies": [
+      "M14.01"
+    ]
+  },
+  {
+    "id": "M14.03",
+    "title": "RAM RSS",
+    "dependencies": [
+      "M14.02"
+    ]
+  },
+  {
+    "id": "M14.04",
+    "title": "GPU VRAM",
+    "dependencies": [
+      "M14.03"
+    ]
+  },
+  {
+    "id": "M14.05",
+    "title": "Model load",
+    "dependencies": [
+      "M14.04"
+    ]
+  },
+  {
+    "id": "M14.06",
+    "title": "Embedding latency throughput",
+    "dependencies": [
+      "M14.05"
+    ]
+  },
+  {
+    "id": "M14.07",
+    "title": "Algorithm counters",
+    "dependencies": [
+      "M14.06"
+    ]
+  },
+  {
+    "id": "M14.08",
+    "title": "History",
+    "dependencies": [
+      "M14.07"
+    ]
+  },
+  {
+    "id": "M14.09",
+    "title": "Target comparison",
+    "dependencies": [
+      "M14.08"
+    ]
+  },
+  {
+    "id": "M14.10",
+    "title": "Performance workspace",
+    "dependencies": [
+      "M14.09"
+    ]
+  },
+  {
+    "id": "M14.11",
+    "title": "UI traceability",
+    "dependencies": [
+      "M14.10"
+    ]
+  },
+  {
+    "id": "M14.12",
+    "title": "Tests CI",
+    "dependencies": [
+      "M14.11"
+    ]
+  }
+]

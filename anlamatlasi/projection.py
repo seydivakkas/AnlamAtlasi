@@ -2,6 +2,8 @@
 from dataclasses import dataclass
 import numpy as np
 from sklearn.decomposition import PCA
+from .performance import record
+import time
 
 @dataclass(frozen=True)
 class ProjectionConfig:
@@ -55,7 +57,9 @@ class Projection:
             reducer = UMAP(n_components=2, n_neighbors=min(c.neighbors, len(a)-1),
                            min_dist=c.min_dist, metric=c.metric, random_state=c.seed,
                            transform_seed=c.seed, n_jobs=1, init="random")
+        start = time.perf_counter()
         coords = reducer.fit_transform(a)
+        record(c.method,time.perf_counter()-start,len(a),status="ok")
         if coords.shape != (len(a), 2) or not np.isfinite(coords).all():
             raise ValueError("Invalid projection output")
         self.reducer, self.row_ids, self.coordinates = reducer, ids, coords

@@ -7,6 +7,7 @@ from sklearn.cluster import KMeans, HDBSCAN
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import silhouette_score
 from .projection import matrix
+from .performance import timed
 
 @dataclass(frozen=True)
 class ClusterConfig:
@@ -24,6 +25,7 @@ class ClusterConfig:
         if not 0 <= self.seed < 2**32:
             raise ValueError("Invalid seed")
 
+@timed("clustering")
 def cluster(vectors, config):
     a = matrix(vectors, 2)
     if config.method == "kmeans":
@@ -38,6 +40,7 @@ def cluster(vectors, config):
                         n_jobs=1, allow_single_cluster=False)
     return model.fit_predict(a)
 
+@timed("silhouette")
 def quality(vectors, labels, seed=42, max_samples=3000):
     a = matrix(vectors)
     y = np.asarray(labels)
