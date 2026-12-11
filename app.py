@@ -7,7 +7,11 @@ st.title("AnlamAtlası")
 from anlamatlasi.similarity_ui import render_similarity
 from anlamatlasi.linguistic_ui import render_linguistic
 from anlamatlasi.advanced_ui import render_advanced
-workspace=st.sidebar.radio("Çalışma alanı",["Veri Stüdyosu","Benzerlik Laboratuvarı","Türkçe Dil Laboratuvarı","Gelişmiş Entegrasyon"])
+workspace=st.sidebar.radio("Çalışma alanı",["Veri Stüdyosu","Benzerlik Laboratuvarı","Türkçe Dil Laboratuvarı","Gelişmiş Entegrasyon","Sistem ve Performans"])
+if workspace=="Sistem ve Performans":
+    from anlamatlasi.performance_ui import render_performance
+    render_performance()
+    st.stop()
 if workspace=="Gelişmiş Entegrasyon":
     render_advanced(st.session_state.get("dataset_records",()))
     st.stop()

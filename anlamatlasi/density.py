@@ -3,6 +3,7 @@ from dataclasses import dataclass
 import numpy as np
 from sklearn.neighbors import KernelDensity, LocalOutlierFactor
 from .projection import matrix
+from .performance import timed
 
 @dataclass(frozen=True)
 class DensityConfig:
@@ -15,6 +16,7 @@ class DensityConfig:
         if not 16 <= self.resolution <= 128:
             raise ValueError("Invalid resolution")
 
+@timed("KDE")
 def density_grid(coordinates, config=DensityConfig()):
     a = np.asarray(coordinates, dtype=np.float64)
     if a.ndim != 2 or a.shape[1] != 2 or len(a)<2 or not np.isfinite(a).all():
@@ -38,6 +40,7 @@ def contour_trace(grid):
                       contours={"coloring":"lines"},showscale=True,
                       colorbar={"title":"2B KDE"},hoverinfo="skip",name="Yoğunluk")
 
+@timed("LOF")
 def outliers(vectors,row_ids,neighbors=20,contamination=.05):
     a=matrix(vectors,3)
     ids=tuple(row_ids)
