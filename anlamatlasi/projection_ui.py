@@ -27,6 +27,8 @@ def render(records):
     if st.button("Gerçek embedding ve izdüşüm hesapla", disabled=not reviewed):
         st.session_state.pop("semantic_result", None)
         st.session_state.pop("cluster_result", None)
+        st.session_state.pop("density_result", None)
+        st.session_state.pop("outlier_result", None)
         for key in list(st.session_state.keys()):
             if key.startswith("document_index:"):
                 del st.session_state[key]
@@ -78,7 +80,10 @@ def render(records):
     atlas_model = st.radio("Atlas izdüşümü", ["PCA", "UMAP"], horizontal=True)
     from .clustering_ui import render_clusters
     atlas_records, cluster_key = render_clusters(records, vectors, signature, identity)
-    render_atlas(atlas_records, pca if atlas_model == "PCA" else umap, signature, preferred_category=cluster_key)
+    active_projection = pca if atlas_model == "PCA" else umap
+    from .density_ui import render_density
+    grid, flagged = render_density(records, vectors, active_projection, signature, identity)
+    render_atlas(atlas_records, active_projection, signature, preferred_category=cluster_key, density=grid, outlier_ids=flagged)
 
     from .search_ui import render_semantic
     render_semantic(records, vectors, signature, Settings(Path(path), device=device, allow_custom_code=reviewed), identity, st.session_state.get("atlas_selected_ids", ()))
