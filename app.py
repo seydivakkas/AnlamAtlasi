@@ -26,3 +26,7 @@ if query:
     frame = frame[frame["Metin"].str.casefold().str.contains(query.casefold(), regex=False)]
 st.dataframe(frame, use_container_width=True, hide_index=True)
 st.session_state["dataset_records"] = records
+
+from anlamatlasi.projection_ui import render
+with st.expander("İzdüşüm Laboratuvarı", expanded=False):
+    render(records)

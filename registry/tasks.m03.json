@@ -1,0 +1,58 @@
+[
+  {
+    "id": "M03.01",
+    "title": "Projection configuration",
+    "dependencies": [
+      "M02.04"
+    ]
+  },
+  {
+    "id": "M03.02",
+    "title": "PCA engine",
+    "dependencies": [
+      "M03.01"
+    ]
+  },
+  {
+    "id": "M03.03",
+    "title": "UMAP engine",
+    "dependencies": [
+      "M03.02"
+    ]
+  },
+  {
+    "id": "M03.04",
+    "title": "Out-of-sample transform",
+    "dependencies": [
+      "M03.03"
+    ]
+  },
+  {
+    "id": "M03.05",
+    "title": "Comparison",
+    "dependencies": [
+      "M03.04"
+    ]
+  },
+  {
+    "id": "M03.06",
+    "title": "Row identity",
+    "dependencies": [
+      "M03.05"
+    ]
+  },
+  {
+    "id": "M03.07",
+    "title": "Projection laboratory",
+    "dependencies": [
+      "M03.06"
+    ]
+  },
+  {
+    "id": "M03.08",
+    "title": "Tests and CI",
+    "dependencies": [
+      "M03.07"
+    ]
+  }
+]

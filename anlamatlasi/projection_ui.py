@@ -1,0 +1,70 @@
+"""Projection workspace using only real local model output."""
+import hashlib
+import json
+from pathlib import Path
+import pandas as pd
+import plotly.express as px
+import streamlit as st
+from .embedding import Engine, Settings
+from .projection import ProjectionConfig, compare
+
+def render(records):
+    st.header("İzdüşüm Laboratuvarı")
+    st.caption("2B koordinatlar anlamsal benzerlik skoru değildir.")
+    if len(records) < 4:
+        st.warning("PCA ve UMAP karşılaştırması için en az dört kayıt gerekli.")
+        return
+    path = st.text_input("Yerel Bilge model dizini", "models/Bilge-embedding-1B")
+    reviewed = st.checkbox("Yerel modelin özel Python kodlarını inceledim")
+    device = st.selectbox("İşlem birimi", ["auto", "cpu", "cuda"])
+    neighbors = st.slider("UMAP n_neighbors", 2, min(100, len(records)-1), min(15, len(records)-1))
+    distance = st.slider("UMAP min_dist", 0.0, 1.0, 0.1, 0.05)
+    metric = st.selectbox("UMAP metriği", ["cosine", "euclidean", "manhattan"])
+    seed = int(st.number_input("Random seed", 0, 2**32-1, 42))
+    ids = [r["row_id"] for r in records]
+    texts = [r["text"] for r in records]
+    signature = hashlib.sha256(json.dumps([ids, texts, path, device, neighbors, distance, metric, seed, reviewed], ensure_ascii=False).encode()).hexdigest()
+    if st.button("Gerçek embedding ve izdüşüm hesapla", disabled=not reviewed):
+        st.session_state.pop("projection_result", None)
+        engine = Engine(Settings(Path(path), device=device, allow_custom_code=reviewed))
+        try:
+            with st.spinner("Bilge ve izdüşüm hesaplanıyor"):
+                vectors = engine.encode(texts, prompt="sts")
+                pca, umap = compare(vectors, ids, ProjectionConfig("UMAP", neighbors, distance, metric, seed))
+                st.session_state["projection_result"] = (signature, pca, umap, engine.identity)
+        except Exception as exc:
+            st.error(f"Hesaplama başarısız: {type(exc).__name__}: {exc}")
+        finally:
+            engine.close()
+    result = st.session_state.get("projection_result")
+    if not result or result[0] != signature:
+        st.info("Güncel ayarlarla gerçek model çıktısı henüz hesaplanmadı.")
+        return
+    _, pca, umap, identity = result
+    mode = st.radio("Görünüm", ["PCA", "UMAP", "Karşılaştırma"], horizontal=True)
+    st.caption(f"Model SHA-256: {identity}")
+    new_text = st.text_input("Mevcut haritaya yerleştirilecek yeni cümle")
+    new_points = {}
+    if st.button("Yeni cümleyi yerleştir", disabled=not new_text.strip()):
+        engine = Engine(Settings(Path(path), device=device, allow_custom_code=reviewed))
+        try:
+            v = engine.encode([new_text], prompt="sts")
+            if engine.identity != identity:
+                raise ValueError("Model değişti; haritayı yeniden hesaplayın")
+            new_points = {"PCA": pca.transform(v)[0], "UMAP": umap.transform(v)[0]}
+        except Exception as exc:
+            st.error(str(exc))
+        finally:
+            engine.close()
+    if mode in ("PCA", "Karşılaştırma"):
+        st.caption(f"PCA açıklanan varyans: {sum(pca.explained_variance):.2%}")
+    models = [pca, umap] if mode == "Karşılaştırma" else [pca if mode == "PCA" else umap]
+    columns = st.columns(len(models))
+    for col, model in zip(columns, models):
+        name = model.config.method
+        frame = pd.DataFrame({"x": model.coordinates[:,0], "y": model.coordinates[:,1], "Metin": texts, "ID": ids})
+        fig = px.scatter(frame, x="x", y="y", hover_data=["Metin", "ID"], title=name)
+        if name in new_points:
+            point = new_points[name]
+            fig.add_scatter(x=[point[0]], y=[point[1]], mode="markers", name="Yeni cümle", marker={"size":12,"symbol":"diamond"}, text=[new_text])
+        col.plotly_chart(fig, use_container_width=True, key="projection_"+name)
