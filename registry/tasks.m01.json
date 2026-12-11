@@ -1,0 +1,86 @@
+[
+  {
+    "id": "M01.01",
+    "title": "Local model discovery",
+    "dependencies": [
+      "M00.08"
+    ]
+  },
+  {
+    "id": "M01.02",
+    "title": "Model integrity",
+    "dependencies": [
+      "M01.01"
+    ]
+  },
+  {
+    "id": "M01.03",
+    "title": "Offline model loader",
+    "dependencies": [
+      "M01.02"
+    ]
+  },
+  {
+    "id": "M01.04",
+    "title": "Device management",
+    "dependencies": [
+      "M01.03"
+    ]
+  },
+  {
+    "id": "M01.05",
+    "title": "Tokenization",
+    "dependencies": [
+      "M01.04"
+    ]
+  },
+  {
+    "id": "M01.06",
+    "title": "Embedding extraction",
+    "dependencies": [
+      "M01.05"
+    ]
+  },
+  {
+    "id": "M01.07",
+    "title": "Batch processing",
+    "dependencies": [
+      "M01.06"
+    ]
+  },
+  {
+    "id": "M01.08",
+    "title": "Vector validation",
+    "dependencies": [
+      "M01.07"
+    ]
+  },
+  {
+    "id": "M01.09",
+    "title": "Embedding cache",
+    "dependencies": [
+      "M01.08"
+    ]
+  },
+  {
+    "id": "M01.10",
+    "title": "Runtime telemetry",
+    "dependencies": [
+      "M01.09"
+    ]
+  },
+  {
+    "id": "M01.11",
+    "title": "Lifecycle management",
+    "dependencies": [
+      "M01.10"
+    ]
+  },
+  {
+    "id": "M01.12",
+    "title": "Acceptance tests",
+    "dependencies": [
+      "M01.11"
+    ]
+  }
+]
