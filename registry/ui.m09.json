@@ -1,0 +1,23 @@
+[
+  {
+    "id": "F26",
+    "workspace": "Anlam Atlası",
+    "control": "Nokta boyutu (px)",
+    "handler": "style_points",
+    "test": "test_size"
+  },
+  {
+    "id": "F27",
+    "workspace": "Anlam Atlası",
+    "control": "Saydamlık (opaklık)",
+    "handler": "style_points",
+    "test": "test_opacity"
+  },
+  {
+    "id": "F28",
+    "workspace": "Anlam Atlası",
+    "control": "Katman yönetimi",
+    "handler": "render_atlas",
+    "test": "test_labels"
+  }
+]
