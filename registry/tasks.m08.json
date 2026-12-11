@@ -1,0 +1,72 @@
+[
+  {
+    "id": "M08.01",
+    "title": "Shared selection",
+    "dependencies": [
+      "M07.09"
+    ]
+  },
+  {
+    "id": "M08.02",
+    "title": "Metadata predicates",
+    "dependencies": [
+      "M08.01"
+    ]
+  },
+  {
+    "id": "M08.03",
+    "title": "Categorical numerical filters",
+    "dependencies": [
+      "M08.02"
+    ]
+  },
+  {
+    "id": "M08.04",
+    "title": "Linked atlas table",
+    "dependencies": [
+      "M08.03"
+    ]
+  },
+  {
+    "id": "M08.05",
+    "title": "Cross-filtering",
+    "dependencies": [
+      "M08.04"
+    ]
+  },
+  {
+    "id": "M08.06",
+    "title": "Distribution charts",
+    "dependencies": [
+      "M08.05"
+    ]
+  },
+  {
+    "id": "M08.07",
+    "title": "Dynamic chart builder",
+    "dependencies": [
+      "M08.06"
+    ]
+  },
+  {
+    "id": "M08.08",
+    "title": "Search integration",
+    "dependencies": [
+      "M08.07"
+    ]
+  },
+  {
+    "id": "M08.09",
+    "title": "Streamlit integration",
+    "dependencies": [
+      "M08.08"
+    ]
+  },
+  {
+    "id": "M08.10",
+    "title": "Tests CI",
+    "dependencies": [
+      "M08.09"
+    ]
+  }
+]
