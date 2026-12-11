@@ -33,7 +33,7 @@ def controls(records, scope):
                 predicates.append(Predicate(field,bounds=tuple(bounds)))
     return filter_records(records,predicates)
 
-def chart_panel(records, scope, atlas_ids):
+def chart_panel(records, scope, atlas_ids, defer_summary=False):
     st.caption("Grafik seçimi atlası filtreler; atlas seçimi özet grafiğini ve tabloyu günceller.")
     fields=[None,*sorted({k for r in records for k in r["metadata"]})]
     field=st.selectbox("Grafik alanı",fields,format_func=lambda x:"Metin uzunluğu" if x is None else x,key="chartfield:"+scope)
@@ -49,9 +49,20 @@ def chart_panel(records, scope, atlas_ids):
     event=st.plotly_chart(fig,key="linked:"+rev+":"+str(st.session_state.get(generation,0)),on_select="rerun",selection_mode=("points","box","lasso"),use_container_width=True)
     chosen=chart_selection(event,groups)
     filtered=filter_records(records,selections=(chosen if chosen else None,))
+    config=(field,kind,bins,rev)
+    if defer_summary:
+        return filtered,config
+    render_summary(filtered,atlas_ids,config)
+    return filtered
+
+def render_summary(filtered,atlas_ids,config):
+    field,kind,bins,rev=config
     current=filter_records(filtered,selections=(atlas_ids if atlas_ids else None,))
     summary=distribution(current,field,kind,bins)
-    st.plotly_chart(go.Figure(go.Bar(x=[g[0] for g in summary],y=[g[1] for g in summary])).update_layout(title="Seçili kayıt dağılımı"),key="summary:"+rev,use_container_width=True)
+    fig=go.Figure(go.Bar(x=[g[0] for g in summary],y=[g[1] for g in summary])).update_layout(title="Seçili kayıt dağılımı")
+    st.plotly_chart(fig,key="summary:"+rev,use_container_width=True)
+    from .persistence import chart_html
+    st.download_button("Dağılım grafiğini HTML indir",chart_html(fig),"distribution.html","text/html",key="export:summary:"+rev)
     st.metric("Bağlantılı kayıt",len(current))
     st.dataframe(pd.DataFrame([{"Kimlik":r["row_id"],"Metin":r["text"],**{"Metadata: "+k:str(v) for k,v in r["metadata"].items()}} for r in current]),hide_index=True)
     return filtered

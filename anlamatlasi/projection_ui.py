@@ -8,15 +8,22 @@ import streamlit as st
 from .embedding import Engine, Settings
 from .projection import ProjectionConfig, compare
 
-def render(records):
-    st.header("İzdüşüm Laboratuvarı")
+def render(records,section="all"):
+    from .workspace import revision
+    from .performance import timed
+    st.header({"atlas":"Anlam Atlası","search":"Arama altyapısı"}.get(section,"İzdüşüm Laboratuvarı"))
     st.caption("2B koordinatlar anlamsal benzerlik skoru değildir.")
     if len(records) < 4:
         st.warning("PCA ve UMAP karşılaştırması için en az dört kayıt gerekli.")
         return
-    path = st.text_input("Yerel Bilge model dizini", "models/Bilge-embedding-1B")
+    for key,default in (("projection:path","models/Bilge-embedding-1B"),("projection:device","auto"),("projection:reviewed",False)):
+        if key not in st.session_state:
+            st.session_state[key]=st.session_state.get("shared:"+key,default)
+    path = st.text_input("Yerel Bilge model dizini",key="projection:path")
     reviewed = st.checkbox("Yerel modelin özel Python kodlarını inceledim",key="projection:reviewed")
-    device = st.selectbox("İşlem birimi", ["auto", "cpu", "cuda"])
+    device = st.selectbox("İşlem birimi", ["auto", "cpu", "cuda"],key="projection:device")
+    for key in ("projection:path","projection:device","projection:reviewed"):
+        st.session_state["shared:"+key]=st.session_state[key]
     saved=st.session_state.get("saved_projection",{})
     neighbors = st.slider("UMAP n_neighbors", 2, min(100, len(records)-1), min(saved.get("neighbors",15),100,len(records)-1),key="projection:neighbors")
     distance = st.slider("UMAP min_dist", 0.0, 1.0, float(saved.get("distance",.1)), 0.05,key="projection:distance")
@@ -25,7 +32,7 @@ def render(records):
     st.session_state["saved_projection"]={"neighbors":neighbors,"distance":distance,"metric":metric,"seed":seed}
     ids = [r["row_id"] for r in records]
     texts = [r["text"] for r in records]
-    signature = hashlib.sha256(json.dumps([ids, texts, path, device, neighbors, distance, metric, seed, reviewed], ensure_ascii=False).encode()).hexdigest()
+    signature = hashlib.sha256(json.dumps([revision(records), ids, texts, path, device, neighbors, distance, metric, seed, reviewed], ensure_ascii=False).encode()).hexdigest()
     if st.button("Gerçek embedding ve izdüşüm hesapla", disabled=not reviewed):
         st.session_state.pop("new_projection_point",None)
         st.session_state.pop("quality:result", None)
@@ -52,6 +59,13 @@ def render(records):
         st.info("Güncel ayarlarla gerçek model çıktısı henüz hesaplanmadı.")
         return
     _, pca, umap, identity, vectors = result
+    if section=="search":
+        from .search_ui import render_semantic
+        render_semantic(records,vectors,signature,Settings(Path(path),device=device,allow_custom_code=reviewed),identity,st.session_state.get("atlas_selected_ids",()))
+        return
+    if section=="atlas":
+        render_atlas_section(records,vectors,signature,identity,pca,umap,path,device,reviewed)
+        return
     mode = st.radio("Görünüm", ["PCA", "UMAP", "Karşılaştırma"], horizontal=True)
     st.caption(f"Model SHA-256: {identity}")
     new_text = st.text_input("Mevcut haritaya yerleştirilecek yeni cümle")
@@ -83,10 +97,17 @@ def render(records):
             point = new_points[name]
             fig.add_scatter(x=[point[0]], y=[point[1]], mode="markers", name="Yeni cümle", marker={"size":12,"symbol":"diamond"}, text=[new_text])
         col.plotly_chart(fig, use_container_width=True, key="projection_"+name)
+        from .persistence import chart_html
+        col.download_button(name+" HTML indir",chart_html(fig),name+".html","text/html",key="export:projection:"+name)
 
     from .linguistic_ui import render_quality
     render_quality(vectors,pca,umap,signature,identity)
 
+    if section=="projection":
+        return
+    render_atlas_section(records,vectors,signature,identity,pca,umap,path,device,reviewed)
+
+def render_atlas_section(records,vectors,signature,identity,pca,umap,path,device,reviewed):
     from .atlas_ui import render_atlas
     atlas_model = st.radio("Atlas izdüşümü", ["PCA", "UMAP"], horizontal=True)
     from .clustering_ui import render_clusters
@@ -97,10 +118,11 @@ def render(records):
     from .linked_ui import controls, chart_panel
     filtered = controls(atlas_records, signature)
     prior = st.session_state.get("atlas_selected_ids", ()) if st.session_state.get("atlas_selection_scope")==signature else ()
-    linked = chart_panel(filtered, signature, prior)
+    linked, summary_config = chart_panel(filtered, signature, prior, defer_summary=True)
     visible = tuple(r["row_id"] for r in linked)
     render_atlas(atlas_records, active_projection, signature, preferred_category=cluster_key, density=grid, outlier_ids=flagged, visible_ids=visible)
+    from .linked_ui import render_summary
+    render_summary(linked,st.session_state.get("atlas_selected_ids",()),summary_config)
     st.caption("Filtreli görünümde tam veri KDE konturu gizlenir; model ve izdüşüm yeniden hesaplanmaz.")
 
-    from .search_ui import render_semantic
-    render_semantic(records, vectors, signature, Settings(Path(path), device=device, allow_custom_code=reviewed), identity, st.session_state.get("atlas_selected_ids", ()), visible_ids=visible)
+

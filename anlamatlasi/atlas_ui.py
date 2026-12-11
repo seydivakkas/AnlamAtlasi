@@ -61,6 +61,11 @@ def render_atlas(records, projection, revision, preferred_category=None, density
         st.caption("Küme etiketleri için önce kümeleme hesaplayın.")
     if not visual.points:
         st.caption("Embedding noktaları gizli; görünür aykırı işaretçiler seçilebilir.")
+    restored_ids=set(st.session_state.get("restored_selection",()) or st.session_state.get("restored_active_selection",()))
+    if restored_ids:
+        for trace in fig.data:
+            if trace.type=="scattergl" and trace.customdata is not None:
+                trace.selectedpoints=[j for j,row in enumerate(trace.customdata) if row[0] in restored_ids]
     event = st.plotly_chart(fig, key="atlas:"+scope+":"+str(category)+":"+str(st.session_state.get(generation_key,0)),
         on_select="rerun", selection_mode=("points","box","lasso"), use_container_width=True,
         config={"scrollZoom":True,"displayModeBar":True,"displaylogo":False})

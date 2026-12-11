@@ -35,6 +35,7 @@ def render_advanced(records=()):
     st.write("Salt okunur araçlar: compare_vectors, vector_statistics. İstemci kendi 2048 boyutlu vektörlerini sağlar.")
     if st.button("MCP araçlarını doğrula"):
         try:
-            from .mcp_server import server
-            st.success("Yerel MCP modülü içe aktarıldı. İstemci bağlantısı ayrıca doğrulanmalı.")
-        except ImportError as exc:st.error(str(exc))
+            from .mcp_client import check_connection
+            names=check_connection()
+            st.success("Yerel MCP bağlantısı kuruldu: "+", ".join(names))
+        except Exception as exc:st.error(f"MCP bağlantısı başarısız: {type(exc).__name__}: {exc}")

@@ -32,6 +32,23 @@ class Dataset:
         return selected
 
 
+def strict_json(text):
+    def pairs(items):
+        result={}
+        for k,v in items:
+            if k in result:
+                raise DatasetError("JSON_DUPLICATE_KEY")
+            result[k]=v
+        return result
+    def constant(value):
+        raise DatasetError("JSON_NONFINITE")
+    value=json.loads(text,object_pairs_hook=pairs,parse_constant=constant)
+    try:
+        json.dumps(value,allow_nan=False)
+    except ValueError as exc:
+        raise DatasetError("JSON_NONFINITE") from exc
+    return value
+
 def parse_dataset(data: bytes, filename: str) -> Dataset:
     if not data or len(data) > MAX_BYTES:
         raise DatasetError("INVALID_FILE_SIZE")
@@ -52,14 +69,14 @@ def parse_dataset(data: bytes, filename: str) -> Dataset:
             columns = ("text",)
             rows = [{"text": line} for line in text.splitlines() if line.strip()]
         elif suffix == ".json":
-            raw = json.loads(text)
+            raw = strict_json(text)
             if not isinstance(raw, list) or not all(isinstance(r, dict) for r in raw):
                 raise DatasetError("JSON_ARRAY_OF_OBJECTS_REQUIRED")
             rows = raw
             columns = tuple(dict.fromkeys(k for row in rows for k in row))
         else:
             raise DatasetError("UNSUPPORTED_FORMAT")
-    except (UnicodeError, csv.Error, json.JSONDecodeError) as exc:
+    except (UnicodeError, csv.Error, json.JSONDecodeError, RecursionError) as exc:
         raise DatasetError("INVALID_FILE_CONTENT") from exc
     if not rows or len(rows) > MAX_ROWS:
         raise DatasetError("INVALID_ROW_COUNT")
