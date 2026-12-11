@@ -7,3 +7,6 @@ Altı çalışma alanı: Anlam Atlası, Veri Stüdyosu, Benzerlik Laboratuvarı,
 
 ## Kapsam bütünlüğü
 Onaylı v1.0 dosyaları registry/approved altında tutulur. SHA-256 doğrulaması CLI ve CI sırasında çalışır. PR CI ayrıca hedef dalın kayıtlarıyla karşılaştırır; normal geliştirme PR'larında kayıt veya referans değişikliği reddedilir. Onaylı kapsam değişikliği ayrı bir yönetişim kararı ve koruma kuralı güncellemesi gerektirir. Bu mekanizma depo yöneticisinin CI veya koruma kurallarını değiştirmesine karşı mutlak güvenlik sağlamaz. M00 görev defteri sonraki modüllerin ayrı görev kayıtlarıyla genişletilir; mevcut dosya korunur.
+
+## Kullanıcı arayüzü kabul kuralı
+F01–F45 özelliklerinin her biri erişilebilir, işlevsel bir arayüz bileşenine ve çıktı gösterimine sahip olmalıdır. Backend kodu tek başına kabul değildir. Yeni modüllerde özellik–arayüz–test eşlemesi kaydedilir; önceki modüller ve gerçek tarayıcı etkileşimleri nihai bütünleşik kabulde denetlenir. Türkçe PR açıklamalarında amaç, ELI5, geliştirme planı, özellikler, testler ve açık noktalar bulunur.

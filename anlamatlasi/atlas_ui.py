@@ -5,6 +5,9 @@ from .atlas import build_atlas, selected_ids, selected_records
 
 def render_atlas(records, projection, revision, preferred_category=None, density=None, outlier_ids=(), visible_ids=None):
     st.subheader("Etkileşimli Anlam Atlası")
+    from .visualization_ui import render_visual_controls
+    from .visualization import style_points, cluster_label_trace
+    visual = render_visual_controls()
     st.caption("Görsel yakınlık, orijinal embedding benzerliği değildir.")
     keys = sorted({k for r in records for k in r["metadata"]})
     category = st.selectbox("Kategori sütunu", [None, *keys], index=keys.index(preferred_category)+1 if preferred_category in keys else 0, format_func=lambda x: "Renklendirme yok" if x is None else x)
@@ -21,10 +24,11 @@ def render_atlas(records, projection, revision, preferred_category=None, density
     visible_rows = [r for r in records if r["row_id"] in visible]
     visible_order = [projection.row_ids[i] for i in indices]
     fig = build_atlas(visible_rows, projection.coordinates[indices], visible_order, category, mode, scope)
-    if density is not None and len(visible)==len(projection.row_ids):
+    style_points(fig, visual)
+    if visual.contours and density is not None and len(visible)==len(projection.row_ids):
         from .density import contour_trace
         fig.add_trace(contour_trace(density))
-    if outlier_ids:
+    if visual.outliers and outlier_ids:
         import plotly.graph_objects as go
         lookup = {r["row_id"]:r["text"] for r in records}
         flagged = set(outlier_ids)
@@ -33,6 +37,16 @@ def render_atlas(records, projection, revision, preferred_category=None, density
             mode="markers",name="LOF adayları",marker={"symbol":"diamond-open","size":13,"color":"#C65B43"},
             customdata=[[projection.row_ids[i]] for i in indices],text=[lookup[projection.row_ids[i]] for i in indices],
             hovertemplate="%{text}<extra>LOF adayı</extra>"))
+    if visual.labels and preferred_category is not None:
+        label_trace = cluster_label_trace(visible_rows, projection.coordinates[[i for i,key in enumerate(projection.row_ids) if key in visible]], visible_order, preferred_category)
+        if len(label_trace.text):
+            fig.add_trace(label_trace)
+    if visual.contours and density is None:
+        st.caption("Yoğunluk katmanı için önce KDE hesaplayın.")
+    if visual.labels and preferred_category is None:
+        st.caption("Küme etiketleri için önce kümeleme hesaplayın.")
+    if not visual.points:
+        st.caption("Embedding noktaları gizli; görünür aykırı işaretçiler seçilebilir.")
     event = st.plotly_chart(fig, key="atlas:"+scope+":"+str(category)+":"+str(st.session_state.get(generation_key,0)),
         on_select="rerun", selection_mode=("points","box","lasso"), use_container_width=True,
         config={"scrollZoom":True,"displayModeBar":True,"displaylogo":False})

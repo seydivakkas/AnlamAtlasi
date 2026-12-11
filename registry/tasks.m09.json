@@ -1,0 +1,72 @@
+[
+  {
+    "id": "M09.01",
+    "title": "Visualization configuration",
+    "dependencies": [
+      "M08.10"
+    ]
+  },
+  {
+    "id": "M09.02",
+    "title": "Dynamic marker size",
+    "dependencies": [
+      "M09.01"
+    ]
+  },
+  {
+    "id": "M09.03",
+    "title": "Dynamic opacity",
+    "dependencies": [
+      "M09.02"
+    ]
+  },
+  {
+    "id": "M09.04",
+    "title": "Point layer",
+    "dependencies": [
+      "M09.03"
+    ]
+  },
+  {
+    "id": "M09.05",
+    "title": "Contour layer",
+    "dependencies": [
+      "M09.04"
+    ]
+  },
+  {
+    "id": "M09.06",
+    "title": "Cluster label layer",
+    "dependencies": [
+      "M09.05"
+    ]
+  },
+  {
+    "id": "M09.07",
+    "title": "Outlier layer",
+    "dependencies": [
+      "M09.06"
+    ]
+  },
+  {
+    "id": "M09.08",
+    "title": "Reset and session state",
+    "dependencies": [
+      "M09.07"
+    ]
+  },
+  {
+    "id": "M09.09",
+    "title": "Streamlit controls",
+    "dependencies": [
+      "M09.08"
+    ]
+  },
+  {
+    "id": "M09.10",
+    "title": "Feature UI traceability and tests",
+    "dependencies": [
+      "M09.09"
+    ]
+  }
+]
