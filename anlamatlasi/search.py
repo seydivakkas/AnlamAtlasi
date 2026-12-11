@@ -1,6 +1,7 @@
 """Exact cosine search in original normalized 2048-D embedding space."""
 import unicodedata
 import numpy as np
+from .performance import timed
 from .projection import matrix
 
 def turkish_fold(text):
@@ -23,6 +24,7 @@ class SearchIndex:
         self.role = role
         self.positions = {r:i for i,r in enumerate(self.ids)}
 
+    @timed("semantic_rank")
     def rank(self, query, k=10, farthest=False, exclude=None, role="sts"):
         if (self.role, role) not in (("sts","sts"),("document","query")):
             raise ValueError("Incompatible embedding roles")
