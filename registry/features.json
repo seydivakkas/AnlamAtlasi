@@ -1,0 +1,230 @@
+{
+  "version": "1.0",
+  "features": [
+    {
+      "id": "F01",
+      "module": "M04",
+      "title": "2D embedding map"
+    },
+    {
+      "id": "F02",
+      "module": "M04",
+      "title": "Zoom and pan"
+    },
+    {
+      "id": "F03",
+      "module": "M04",
+      "title": "Point tooltip"
+    },
+    {
+      "id": "F04",
+      "module": "M04",
+      "title": "Single point selection"
+    },
+    {
+      "id": "F05",
+      "module": "M04",
+      "title": "Box selection"
+    },
+    {
+      "id": "F06",
+      "module": "M04",
+      "title": "Lasso selection"
+    },
+    {
+      "id": "F07",
+      "module": "M04",
+      "title": "Category coloring"
+    },
+    {
+      "id": "F08",
+      "module": "M05",
+      "title": "Nearest neighbors"
+    },
+    {
+      "id": "F09",
+      "module": "M05",
+      "title": "Semantic search"
+    },
+    {
+      "id": "F10",
+      "module": "M05",
+      "title": "Full-text search"
+    },
+    {
+      "id": "F11",
+      "module": "M02",
+      "title": "Interactive data table"
+    },
+    {
+      "id": "F12",
+      "module": "M08",
+      "title": "Metadata filtering"
+    },
+    {
+      "id": "F13",
+      "module": "M03",
+      "title": "PCA"
+    },
+    {
+      "id": "F14",
+      "module": "M03",
+      "title": "UMAP"
+    },
+    {
+      "id": "F15",
+      "module": "M02",
+      "title": "CSV TXT JSON import"
+    },
+    {
+      "id": "F16",
+      "module": "M12",
+      "title": "Selection export"
+    },
+    {
+      "id": "F17",
+      "module": "M06",
+      "title": "Automatic clustering"
+    },
+    {
+      "id": "F18",
+      "module": "M06",
+      "title": "TF-IDF cluster labeling"
+    },
+    {
+      "id": "F19",
+      "module": "M07",
+      "title": "Kernel density estimation"
+    },
+    {
+      "id": "F20",
+      "module": "M07",
+      "title": "Density contours"
+    },
+    {
+      "id": "F21",
+      "module": "M07",
+      "title": "Outlier exploration"
+    },
+    {
+      "id": "F22",
+      "module": "M08",
+      "title": "Linked dashboards"
+    },
+    {
+      "id": "F23",
+      "module": "M08",
+      "title": "Cross-filtering"
+    },
+    {
+      "id": "F24",
+      "module": "M08",
+      "title": "Distribution charts"
+    },
+    {
+      "id": "F25",
+      "module": "M08",
+      "title": "Custom charts"
+    },
+    {
+      "id": "F26",
+      "module": "M09",
+      "title": "Point size"
+    },
+    {
+      "id": "F27",
+      "module": "M09",
+      "title": "Opacity"
+    },
+    {
+      "id": "F28",
+      "module": "M09",
+      "title": "Layer control"
+    },
+    {
+      "id": "F29",
+      "module": "M12",
+      "title": "Chart and HTML export"
+    },
+    {
+      "id": "F30",
+      "module": "M12",
+      "title": "Session persistence"
+    },
+    {
+      "id": "F31",
+      "module": "M13",
+      "title": "WebGPU rendering"
+    },
+    {
+      "id": "F32",
+      "module": "M13",
+      "title": "Order-independent transparency"
+    },
+    {
+      "id": "F33",
+      "module": "M13",
+      "title": "Multimodal metadata viewers"
+    },
+    {
+      "id": "F34",
+      "module": "M13",
+      "title": "MCP integration"
+    },
+    {
+      "id": "F35",
+      "module": "M10",
+      "title": "Sentence pair comparison"
+    },
+    {
+      "id": "F36",
+      "module": "M10",
+      "title": "Similarity matrix"
+    },
+    {
+      "id": "F37",
+      "module": "M10",
+      "title": "Similarity threshold"
+    },
+    {
+      "id": "F38",
+      "module": "M03",
+      "title": "New sentence projection"
+    },
+    {
+      "id": "F39",
+      "module": "M03",
+      "title": "PCA UMAP comparison"
+    },
+    {
+      "id": "F40",
+      "module": "M06",
+      "title": "Silhouette score"
+    },
+    {
+      "id": "F41",
+      "module": "M11",
+      "title": "Trustworthiness"
+    },
+    {
+      "id": "F42",
+      "module": "M05",
+      "title": "Farthest sentences"
+    },
+    {
+      "id": "F43",
+      "module": "M10",
+      "title": "Embedding vector inspection"
+    },
+    {
+      "id": "F44",
+      "module": "M11",
+      "title": "Turkish linguistic experiments"
+    },
+    {
+      "id": "F45",
+      "module": "M14",
+      "title": "VRAM RAM inference latency"
+    }
+  ]
+}
