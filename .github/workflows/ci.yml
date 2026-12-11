@@ -24,7 +24,12 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          git diff --exit-code "$BASE_SHA" HEAD -- registry/features.json registry/tasks.json
+          git diff --exit-code "$BASE_SHA" HEAD -- registry/tasks.json
+          if git cat-file -e "$BASE_SHA:registry/approved/features.v1.1.json" 2>/dev/null; then
+            git diff --exit-code "$BASE_SHA" HEAD -- registry/features.json registry/approved/features.v1.1.json
+          else
+            python -c 'import json,subprocess,os,pathlib; old=json.loads(subprocess.check_output(["git","show",os.environ["BASE_SHA"]+":registry/features.json"])); new=json.loads(pathlib.Path("registry/features.json").read_text(encoding="utf-8")); assert old["version"]=="1.0" and new=={"version":"1.1","features":old["features"]+[{"id":"F46","module":"M08","title":"Dynamic dashboard layout"}]}; assert pathlib.Path("registry/features.json").read_bytes()==pathlib.Path("registry/approved/features.v1.1.json").read_bytes()'
+          fi
           for path in registry/approved/features.v1.0.json registry/approved/tasks.m00.v1.0.json; do
             if git cat-file -e "$BASE_SHA:$path" 2>/dev/null; then
               git diff --exit-code "$BASE_SHA" HEAD -- "$path" || exit 1

@@ -10,3 +10,6 @@ Onaylı v1.0 dosyaları registry/approved altında tutulur. SHA-256 doğrulamas�
 
 ## Kullanıcı arayüzü kabul kuralı
 F01–F45 özelliklerinin her biri erişilebilir, işlevsel bir arayüz bileşenine ve çıktı gösterimine sahip olmalıdır. Backend kodu tek başına kabul değildir. Yeni modüllerde özellik–arayüz–test eşlemesi kaydedilir; önceki modüller ve gerçek tarayıcı etkileşimleri nihai bütünleşik kabulde denetlenir. Türkçe PR açıklamalarında amaç, ELI5, geliştirme planı, özellikler, testler ve açık noktalar bulunur.
+
+## Onaylı kapsam değişikliği v1.1
+Kullanıcı F46 dinamik dashboard düzenlemeyi onayladı. F01–F45 aynen korunur; 46 özellik, 414 kabul noktası. F22/F23/F25/F31 genişletilir. v1.0 onaylı dosya arşiv olarak korunur; v1.1 yeni byte-level baseline. CI yalnız bu kesin eklemeye geçiş izni verir, sonraki PR'larda yine değişiklik reddedilir.

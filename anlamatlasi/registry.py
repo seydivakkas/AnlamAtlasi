@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def load_features(path: Path = ROOT / "registry/features.json"):
     data = json.loads(path.read_text(encoding="utf-8"))
     rows = data["features"]
-    expected = {f"F{i:02d}" for i in range(1, 46)}
-    if data["version"] != "1.0" or len(rows) != 45 or {r["id"] for r in rows} != expected:
+    expected = {f"F{i:02d}" for i in range(1, 47)}
+    if data["version"] != "1.1" or len(rows) != 46 or {r["id"] for r in rows} != expected:
         raise ValueError("Invalid feature scope")
     if any(not r["title"].strip() or r["module"] not in {f"M{i:02d}" for i in range(2, 15)} for r in rows):
         raise ValueError("Invalid feature entry")
@@ -31,7 +31,7 @@ def manifest():
 
 
 APPROVED = {
-    "registry/features.json": "registry/approved/features.v1.0.json",
+    "registry/features.json": "registry/approved/features.v1.1.json",
     "registry/tasks.json": "registry/approved/tasks.m00.v1.0.json",
 }
 
