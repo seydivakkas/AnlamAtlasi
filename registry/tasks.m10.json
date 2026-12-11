@@ -1,0 +1,72 @@
+[
+  {
+    "id": "M10.01",
+    "title": "Similarity engine",
+    "dependencies": [
+      "M09.10"
+    ]
+  },
+  {
+    "id": "M10.02",
+    "title": "Sentence pair",
+    "dependencies": [
+      "M10.01"
+    ]
+  },
+  {
+    "id": "M10.03",
+    "title": "Pairwise matrix",
+    "dependencies": [
+      "M10.02"
+    ]
+  },
+  {
+    "id": "M10.04",
+    "title": "Heatmap",
+    "dependencies": [
+      "M10.03"
+    ]
+  },
+  {
+    "id": "M10.05",
+    "title": "Threshold",
+    "dependencies": [
+      "M10.04"
+    ]
+  },
+  {
+    "id": "M10.06",
+    "title": "Vector statistics",
+    "dependencies": [
+      "M10.05"
+    ]
+  },
+  {
+    "id": "M10.07",
+    "title": "Vector inspector",
+    "dependencies": [
+      "M10.06"
+    ]
+  },
+  {
+    "id": "M10.08",
+    "title": "Streamlit laboratory",
+    "dependencies": [
+      "M10.07"
+    ]
+  },
+  {
+    "id": "M10.09",
+    "title": "UI traceability",
+    "dependencies": [
+      "M10.08"
+    ]
+  },
+  {
+    "id": "M10.10",
+    "title": "Tests CI",
+    "dependencies": [
+      "M10.09"
+    ]
+  }
+]

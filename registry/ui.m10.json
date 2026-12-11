@@ -1,0 +1,30 @@
+[
+  {
+    "id": "F35",
+    "workspace": "Benzerlik Laboratuvarı",
+    "control": "Cümle A / B",
+    "handler": "pair_score",
+    "test": "test_pair"
+  },
+  {
+    "id": "F36",
+    "workspace": "Benzerlik Laboratuvarı",
+    "control": "Heatmap",
+    "handler": "pairwise",
+    "test": "test_matrix"
+  },
+  {
+    "id": "F37",
+    "workspace": "Benzerlik Laboratuvarı",
+    "control": "Benzerlik eşiği",
+    "handler": "threshold_pairs",
+    "test": "test_threshold"
+  },
+  {
+    "id": "F43",
+    "workspace": "Benzerlik Laboratuvarı",
+    "control": "İncelenecek vektör",
+    "handler": "vector_statistics",
+    "test": "test_stats"
+  }
+]
