@@ -1,0 +1,30 @@
+[
+  {
+    "id": "M02.01",
+    "title": "Dataset ingestion",
+    "dependencies": [
+      "M01.12"
+    ]
+  },
+  {
+    "id": "M02.02",
+    "title": "Schema and text selection",
+    "dependencies": [
+      "M02.01"
+    ]
+  },
+  {
+    "id": "M02.03",
+    "title": "Interactive table",
+    "dependencies": [
+      "M02.02"
+    ]
+  },
+  {
+    "id": "M02.04",
+    "title": "Dataset tests",
+    "dependencies": [
+      "M02.03"
+    ]
+  }
+]

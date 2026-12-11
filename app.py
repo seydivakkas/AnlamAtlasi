@@ -1,0 +1,28 @@
+import streamlit as st
+import pandas as pd
+from anlamatlasi.dataset import parse_dataset, DatasetError
+
+st.set_page_config(page_title="AnlamAtlası", layout="wide")
+st.title("AnlamAtlası")
+st.caption("Veri Stüdyosu · M02")
+file = st.file_uploader("Yerel veri dosyası", type=["csv", "txt", "json"])
+if file is None:
+    st.info("CSV, TXT veya JSON dosyası yükleyin.")
+    st.stop()
+try:
+    dataset = parse_dataset(file.getvalue(), file.name)
+    column = st.selectbox("Metin sütunu", dataset.columns)
+    records = dataset.select_text(column)
+except DatasetError as exc:
+    st.error(f"Veri doğrulama hatası: {exc}")
+    st.stop()
+st.metric("Geçerli metin", len(records))
+st.caption(f"Atlanan kayıt: {len(dataset.rows)-len(records)}")
+query = st.text_input("Tabloda ara")
+frame = pd.DataFrame([{"Satır kimliği": r["row_id"], "Metin": r["text"],
+                       **{"Metadata: "+k: str(v) for k,v in r["metadata"].items()}}
+                      for r in records])
+if query:
+    frame = frame[frame["Metin"].str.casefold().str.contains(query.casefold(), regex=False)]
+st.dataframe(frame, use_container_width=True, hide_index=True)
+st.session_state["dataset_records"] = records
