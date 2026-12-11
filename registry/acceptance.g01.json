@@ -1,0 +1,1357 @@
+{
+  "version": 1,
+  "baseline": "cfdaf9e50f37a85efafbc78604af9e5bb1e34088",
+  "method": "source mapping; CI checks evidence existence; no functional acceptance implied",
+  "features": [
+    {
+      "id": "F01",
+      "module": "M04",
+      "title": "2D embedding map",
+      "control": "Harita",
+      "backend": {
+        "path": "anlamatlasi/atlas.py",
+        "symbol": "build_atlas"
+      },
+      "ui": {
+        "path": "anlamatlasi/atlas_ui.py",
+        "symbol": "render_atlas"
+      },
+      "test": {
+        "path": "tests/test_atlas.py",
+        "symbol": "test_identity_order"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Tarayıcı çizimi açık"
+    },
+    {
+      "id": "F02",
+      "module": "M04",
+      "title": "Zoom and pan",
+      "control": "Zoom/Pan",
+      "backend": {
+        "path": "anlamatlasi/atlas.py",
+        "symbol": "build_atlas"
+      },
+      "ui": {
+        "path": "anlamatlasi/atlas_ui.py",
+        "symbol": "render_atlas"
+      },
+      "test": {
+        "path": "tests/test_atlas.py",
+        "symbol": "test_modes"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Fare testi açık"
+    },
+    {
+      "id": "F03",
+      "module": "M04",
+      "title": "Point tooltip",
+      "control": "Tooltip",
+      "backend": {
+        "path": "anlamatlasi/atlas.py",
+        "symbol": "build_atlas"
+      },
+      "ui": {
+        "path": "anlamatlasi/atlas_ui.py",
+        "symbol": "render_atlas"
+      },
+      "test": {
+        "path": "tests/test_atlas.py",
+        "symbol": "test_identity_order"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Hover testi açık"
+    },
+    {
+      "id": "F04",
+      "module": "M04",
+      "title": "Single point selection",
+      "control": "Nokta seçimi",
+      "backend": {
+        "path": "anlamatlasi/atlas.py",
+        "symbol": "selected_ids"
+      },
+      "ui": {
+        "path": "anlamatlasi/atlas_ui.py",
+        "symbol": "render_atlas"
+      },
+      "test": {
+        "path": "tests/test_atlas.py",
+        "symbol": "test_single_selection"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Fare testi açık"
+    },
+    {
+      "id": "F05",
+      "module": "M04",
+      "title": "Box selection",
+      "control": "Box",
+      "backend": {
+        "path": "anlamatlasi/atlas.py",
+        "symbol": "selected_ids"
+      },
+      "ui": {
+        "path": "anlamatlasi/atlas_ui.py",
+        "symbol": "render_atlas"
+      },
+      "test": {
+        "path": "tests/test_atlas.py",
+        "symbol": "test_multi_selection"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Gesture testi açık"
+    },
+    {
+      "id": "F06",
+      "module": "M04",
+      "title": "Lasso selection",
+      "control": "Lasso",
+      "backend": {
+        "path": "anlamatlasi/atlas.py",
+        "symbol": "selected_ids"
+      },
+      "ui": {
+        "path": "anlamatlasi/atlas_ui.py",
+        "symbol": "render_atlas"
+      },
+      "test": {
+        "path": "tests/test_atlas.py",
+        "symbol": "test_multi_selection"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Gesture testi açık"
+    },
+    {
+      "id": "F07",
+      "module": "M04",
+      "title": "Category coloring",
+      "control": "Kategori",
+      "backend": {
+        "path": "anlamatlasi/atlas.py",
+        "symbol": "build_atlas"
+      },
+      "ui": {
+        "path": "anlamatlasi/atlas_ui.py",
+        "symbol": "render_atlas"
+      },
+      "test": {
+        "path": "tests/test_atlas.py",
+        "symbol": "test_categories"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Seçim durumu açık"
+    },
+    {
+      "id": "F08",
+      "module": "M05",
+      "title": "Nearest neighbors",
+      "control": "En yakın",
+      "backend": {
+        "path": "anlamatlasi/search.py",
+        "symbol": "neighbors"
+      },
+      "ui": {
+        "path": "anlamatlasi/search_ui.py",
+        "symbol": "render_semantic"
+      },
+      "test": {
+        "path": "tests/test_search.py",
+        "symbol": "test_nearest"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Gerçek STS açık"
+    },
+    {
+      "id": "F09",
+      "module": "M05",
+      "title": "Semantic search",
+      "control": "Anlamsal ara",
+      "backend": {
+        "path": "anlamatlasi/search.py",
+        "symbol": "rank"
+      },
+      "ui": {
+        "path": "anlamatlasi/search_ui.py",
+        "symbol": "render_semantic"
+      },
+      "test": {
+        "path": "tests/test_search.py",
+        "symbol": "test_query_document"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Gerçek prompt açık"
+    },
+    {
+      "id": "F10",
+      "module": "M05",
+      "title": "Full-text search",
+      "control": "Kelime veya ifade",
+      "backend": {
+        "path": "anlamatlasi/search.py",
+        "symbol": "literal_search"
+      },
+      "ui": {
+        "path": "anlamatlasi/search_ui.py",
+        "symbol": "render_literal"
+      },
+      "test": {
+        "path": "tests/test_search.py",
+        "symbol": "test_turkish_literal"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Tablo araması tutarlılığı"
+    },
+    {
+      "id": "F11",
+      "module": "M02",
+      "title": "Interactive data table",
+      "control": "Tablo",
+      "backend": {
+        "path": "anlamatlasi/dataset.py",
+        "symbol": "select_text"
+      },
+      "ui": {
+        "path": "app.py",
+        "symbol": "dataframe"
+      },
+      "test": {
+        "path": "tests/test_dataset.py",
+        "symbol": "test_stable_id"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Tarayıcı testi açık"
+    },
+    {
+      "id": "F12",
+      "module": "M08",
+      "title": "Metadata filtering",
+      "control": "Metadata",
+      "backend": {
+        "path": "anlamatlasi/filtering.py",
+        "symbol": "filter_records"
+      },
+      "ui": {
+        "path": "anlamatlasi/linked_ui.py",
+        "symbol": "controls"
+      },
+      "test": {
+        "path": "tests/test_filtering.py",
+        "symbol": "test_category"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "İki filtre sınırı"
+    },
+    {
+      "id": "F13",
+      "module": "M03",
+      "title": "PCA",
+      "control": "PCA",
+      "backend": {
+        "path": "anlamatlasi/projection.py",
+        "symbol": "fit"
+      },
+      "ui": {
+        "path": "anlamatlasi/projection_ui.py",
+        "symbol": "render"
+      },
+      "test": {
+        "path": "tests/test_projection.py",
+        "symbol": "test_pca"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "UI dört kayıt şartı"
+    },
+    {
+      "id": "F14",
+      "module": "M03",
+      "title": "UMAP",
+      "control": "UMAP",
+      "backend": {
+        "path": "anlamatlasi/projection.py",
+        "symbol": "fit"
+      },
+      "ui": {
+        "path": "anlamatlasi/projection_ui.py",
+        "symbol": "render"
+      },
+      "test": {
+        "path": "tests/test_projection.py",
+        "symbol": "test_umap_and_comparison"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Gerçek model açık"
+    },
+    {
+      "id": "F15",
+      "module": "M02",
+      "title": "CSV TXT JSON import",
+      "control": "Dosya yükle",
+      "backend": {
+        "path": "anlamatlasi/dataset.py",
+        "symbol": "parse_dataset"
+      },
+      "ui": {
+        "path": "app.py",
+        "symbol": "file_uploader"
+      },
+      "test": {
+        "path": "tests/test_dataset.py",
+        "symbol": "test_csv"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "JSON duplicate/nonfinite kontrolü eksik"
+    },
+    {
+      "id": "F16",
+      "module": "M12",
+      "title": "Selection export",
+      "control": "CSV/JSON indir",
+      "backend": {
+        "path": "anlamatlasi/persistence.py",
+        "symbol": "csv_bytes"
+      },
+      "ui": {
+        "path": "anlamatlasi/persistence_ui.py",
+        "symbol": "render_exports"
+      },
+      "test": {
+        "path": "tests/test_persistence.py",
+        "symbol": "test_csv"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "İndirme testi açık"
+    },
+    {
+      "id": "F17",
+      "module": "M06",
+      "title": "Automatic clustering",
+      "control": "Kümeleme",
+      "backend": {
+        "path": "anlamatlasi/clustering.py",
+        "symbol": "cluster"
+      },
+      "ui": {
+        "path": "anlamatlasi/clustering_ui.py",
+        "symbol": "render_clusters"
+      },
+      "test": {
+        "path": "tests/test_clustering.py",
+        "symbol": "test_kmeans"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Gerçek veri açık"
+    },
+    {
+      "id": "F18",
+      "module": "M06",
+      "title": "TF-IDF cluster labeling",
+      "control": "Etiketler",
+      "backend": {
+        "path": "anlamatlasi/clustering.py",
+        "symbol": "label_clusters"
+      },
+      "ui": {
+        "path": "anlamatlasi/clustering_ui.py",
+        "symbol": "render_clusters"
+      },
+      "test": {
+        "path": "tests/test_clustering.py",
+        "symbol": "test_labels"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Konu doğruluğu ölçülmedi"
+    },
+    {
+      "id": "F19",
+      "module": "M07",
+      "title": "Kernel density estimation",
+      "control": "KDE",
+      "backend": {
+        "path": "anlamatlasi/density.py",
+        "symbol": "density_grid"
+      },
+      "ui": {
+        "path": "anlamatlasi/density_ui.py",
+        "symbol": "render_density"
+      },
+      "test": {
+        "path": "tests/test_density.py",
+        "symbol": "test_grid"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Büyük veri açık"
+    },
+    {
+      "id": "F20",
+      "module": "M07",
+      "title": "Density contours",
+      "control": "Kontur",
+      "backend": {
+        "path": "anlamatlasi/density.py",
+        "symbol": "contour_trace"
+      },
+      "ui": {
+        "path": "anlamatlasi/atlas_ui.py",
+        "symbol": "render_atlas"
+      },
+      "test": {
+        "path": "tests/test_density.py",
+        "symbol": "test_contour"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Filtreli KDE gizli"
+    },
+    {
+      "id": "F21",
+      "module": "M07",
+      "title": "Outlier exploration",
+      "control": "LOF",
+      "backend": {
+        "path": "anlamatlasi/density.py",
+        "symbol": "outliers"
+      },
+      "ui": {
+        "path": "anlamatlasi/density_ui.py",
+        "symbol": "render_density"
+      },
+      "test": {
+        "path": "tests/test_density.py",
+        "symbol": "test_lof"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Gerçek veri açık"
+    },
+    {
+      "id": "F22",
+      "module": "M08",
+      "title": "Linked dashboards",
+      "control": "Bağlantılı grafik",
+      "backend": {
+        "path": "anlamatlasi/filtering.py",
+        "symbol": "chart_selection"
+      },
+      "ui": {
+        "path": "anlamatlasi/linked_ui.py",
+        "symbol": "chart_panel"
+      },
+      "test": {
+        "path": "tests/test_filtering.py",
+        "symbol": "test_chart_selection"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "PARTIAL",
+        "G03": "UNVERIFIED",
+        "G04": "PARTIAL",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Önceki atlas seçimi kullanılıyor"
+    },
+    {
+      "id": "F23",
+      "module": "M08",
+      "title": "Cross-filtering",
+      "control": "Çapraz filtre",
+      "backend": {
+        "path": "anlamatlasi/filtering.py",
+        "symbol": "filter_records"
+      },
+      "ui": {
+        "path": "anlamatlasi/linked_ui.py",
+        "symbol": "chart_panel"
+      },
+      "test": {
+        "path": "tests/test_filtering.py",
+        "symbol": "test_intersection"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "PARTIAL",
+        "G03": "UNVERIFIED",
+        "G04": "PARTIAL",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Anlık senkron açık"
+    },
+    {
+      "id": "F24",
+      "module": "M08",
+      "title": "Distribution charts",
+      "control": "Dağılım",
+      "backend": {
+        "path": "anlamatlasi/filtering.py",
+        "symbol": "distribution"
+      },
+      "ui": {
+        "path": "anlamatlasi/linked_ui.py",
+        "symbol": "chart_panel"
+      },
+      "test": {
+        "path": "tests/test_filtering.py",
+        "symbol": "test_histogram"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Tarayıcı testi açık"
+    },
+    {
+      "id": "F25",
+      "module": "M08",
+      "title": "Custom charts",
+      "control": "Grafik türü",
+      "backend": {
+        "path": "anlamatlasi/filtering.py",
+        "symbol": "distribution"
+      },
+      "ui": {
+        "path": "anlamatlasi/linked_ui.py",
+        "symbol": "chart_panel"
+      },
+      "test": {
+        "path": "tests/test_filtering.py",
+        "symbol": "test_bar"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Sınırlı grafik türü"
+    },
+    {
+      "id": "F26",
+      "module": "M09",
+      "title": "Point size",
+      "control": "Nokta boyutu",
+      "backend": {
+        "path": "anlamatlasi/visualization.py",
+        "symbol": "style_points"
+      },
+      "ui": {
+        "path": "anlamatlasi/visualization_ui.py",
+        "symbol": "render_visual_controls"
+      },
+      "test": {
+        "path": "tests/test_visualization.py",
+        "symbol": "test_size"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Tarayıcı testi açık"
+    },
+    {
+      "id": "F27",
+      "module": "M09",
+      "title": "Opacity",
+      "control": "Opaklık",
+      "backend": {
+        "path": "anlamatlasi/visualization.py",
+        "symbol": "style_points"
+      },
+      "ui": {
+        "path": "anlamatlasi/visualization_ui.py",
+        "symbol": "render_visual_controls"
+      },
+      "test": {
+        "path": "tests/test_visualization.py",
+        "symbol": "test_opacity"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Tarayıcı testi açık"
+    },
+    {
+      "id": "F28",
+      "module": "M09",
+      "title": "Layer control",
+      "control": "Katmanlar",
+      "backend": {
+        "path": "anlamatlasi/visualization.py",
+        "symbol": "cluster_label_trace"
+      },
+      "ui": {
+        "path": "anlamatlasi/atlas_ui.py",
+        "symbol": "render_atlas"
+      },
+      "test": {
+        "path": "tests/test_visualization.py",
+        "symbol": "test_labels"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Birleşik katman kabulü açık"
+    },
+    {
+      "id": "F29",
+      "module": "M12",
+      "title": "Chart and HTML export",
+      "control": "HTML",
+      "backend": {
+        "path": "anlamatlasi/persistence.py",
+        "symbol": "chart_html"
+      },
+      "ui": {
+        "path": "anlamatlasi/persistence_ui.py",
+        "symbol": "render_exports"
+      },
+      "test": {
+        "path": "tests/test_persistence.py",
+        "symbol": "test_html"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "PARTIAL",
+        "G03": "UNVERIFIED",
+        "G04": "PARTIAL",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Yalnız ana atlas"
+    },
+    {
+      "id": "F30",
+      "module": "M12",
+      "title": "Session persistence",
+      "control": "Oturum",
+      "backend": {
+        "path": "anlamatlasi/persistence.py",
+        "symbol": "decode_session"
+      },
+      "ui": {
+        "path": "anlamatlasi/persistence_ui.py",
+        "symbol": "render_session"
+      },
+      "test": {
+        "path": "tests/test_persistence.py",
+        "symbol": "test_roundtrip"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "PARTIAL",
+        "G03": "UNVERIFIED",
+        "G04": "PARTIAL",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Tam analiz anlık görüntüsü yok"
+    },
+    {
+      "id": "F31",
+      "module": "M13",
+      "title": "WebGPU rendering",
+      "control": "Renderer",
+      "backend": {
+        "path": "anlamatlasi/advanced.py",
+        "symbol": "gpu_payload"
+      },
+      "ui": {
+        "path": "anlamatlasi/advanced_ui.py",
+        "symbol": "render_gpu"
+      },
+      "test": {
+        "path": "tests/test_advanced.py",
+        "symbol": "test_shader_source"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "PARTIAL",
+        "G03": "UNVERIFIED",
+        "G04": "PARTIAL",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "WebGPU önizleme; tam etkileşim yok"
+    },
+    {
+      "id": "F32",
+      "module": "M13",
+      "title": "Order-independent transparency",
+      "control": "WBOIT",
+      "backend": {
+        "path": "anlamatlasi/advanced.py",
+        "symbol": "renderer_html"
+      },
+      "ui": {
+        "path": "anlamatlasi/frontend/webgpu.html",
+        "symbol": "weighted"
+      },
+      "test": {
+        "path": "tests/test_advanced.py",
+        "symbol": "test_shader_source"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "PARTIAL",
+        "G03": "UNVERIFIED",
+        "G04": "PARTIAL",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "GPU piksel testi yok"
+    },
+    {
+      "id": "F33",
+      "module": "M13",
+      "title": "Multimodal metadata viewers",
+      "control": "Medya",
+      "backend": {
+        "path": "anlamatlasi/advanced.py",
+        "symbol": "media_matches"
+      },
+      "ui": {
+        "path": "anlamatlasi/advanced_ui.py",
+        "symbol": "render_advanced"
+      },
+      "test": {
+        "path": "tests/test_advanced.py",
+        "symbol": "test_media"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Codec kabulü açık"
+    },
+    {
+      "id": "F34",
+      "module": "M13",
+      "title": "MCP integration",
+      "control": "MCP",
+      "backend": {
+        "path": "anlamatlasi/mcp_server.py",
+        "symbol": "compare_vectors"
+      },
+      "ui": {
+        "path": "anlamatlasi/advanced_ui.py",
+        "symbol": "render_advanced"
+      },
+      "test": {
+        "path": "tests/test_advanced.py",
+        "symbol": "test_mcp_tools"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "PARTIAL",
+        "G03": "UNVERIFIED",
+        "G04": "PARTIAL",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Protokol ve oturum bağlantısı eksik"
+    },
+    {
+      "id": "F35",
+      "module": "M10",
+      "title": "Sentence pair comparison",
+      "control": "İki cümle",
+      "backend": {
+        "path": "anlamatlasi/similarity.py",
+        "symbol": "pair_score"
+      },
+      "ui": {
+        "path": "anlamatlasi/similarity_ui.py",
+        "symbol": "render_similarity"
+      },
+      "test": {
+        "path": "tests/test_similarity.py",
+        "symbol": "test_pair"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Gerçek model açık"
+    },
+    {
+      "id": "F36",
+      "module": "M10",
+      "title": "Similarity matrix",
+      "control": "Heatmap",
+      "backend": {
+        "path": "anlamatlasi/similarity.py",
+        "symbol": "pairwise"
+      },
+      "ui": {
+        "path": "anlamatlasi/similarity_ui.py",
+        "symbol": "render_results"
+      },
+      "test": {
+        "path": "tests/test_similarity.py",
+        "symbol": "test_matrix"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Tarayıcı testi açık"
+    },
+    {
+      "id": "F37",
+      "module": "M10",
+      "title": "Similarity threshold",
+      "control": "Eşik",
+      "backend": {
+        "path": "anlamatlasi/similarity.py",
+        "symbol": "threshold_pairs"
+      },
+      "ui": {
+        "path": "anlamatlasi/similarity_ui.py",
+        "symbol": "render_results"
+      },
+      "test": {
+        "path": "tests/test_similarity.py",
+        "symbol": "test_threshold"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Tarayıcı testi açık"
+    },
+    {
+      "id": "F38",
+      "module": "M03",
+      "title": "New sentence projection",
+      "control": "Yeni cümle",
+      "backend": {
+        "path": "anlamatlasi/projection.py",
+        "symbol": "transform"
+      },
+      "ui": {
+        "path": "anlamatlasi/projection_ui.py",
+        "symbol": "render"
+      },
+      "test": {
+        "path": "tests/test_projection.py",
+        "symbol": "test_transform"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "PARTIAL",
+        "G03": "UNVERIFIED",
+        "G04": "PARTIAL",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Rerun işaretçisi düzeltmesi gerekli"
+    },
+    {
+      "id": "F39",
+      "module": "M03",
+      "title": "PCA UMAP comparison",
+      "control": "Karşılaştırma",
+      "backend": {
+        "path": "anlamatlasi/projection.py",
+        "symbol": "compare"
+      },
+      "ui": {
+        "path": "anlamatlasi/projection_ui.py",
+        "symbol": "render"
+      },
+      "test": {
+        "path": "tests/test_projection.py",
+        "symbol": "test_umap_and_comparison"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Gerçek model açık"
+    },
+    {
+      "id": "F40",
+      "module": "M06",
+      "title": "Silhouette score",
+      "control": "Silhouette",
+      "backend": {
+        "path": "anlamatlasi/clustering.py",
+        "symbol": "quality"
+      },
+      "ui": {
+        "path": "anlamatlasi/clustering_ui.py",
+        "symbol": "render_clusters"
+      },
+      "test": {
+        "path": "tests/test_clustering.py",
+        "symbol": "test_quality"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Gerçek veri açık"
+    },
+    {
+      "id": "F41",
+      "module": "M11",
+      "title": "Trustworthiness",
+      "control": "Trustworthiness",
+      "backend": {
+        "path": "anlamatlasi/linguistic.py",
+        "symbol": "projection_quality"
+      },
+      "ui": {
+        "path": "anlamatlasi/linguistic_ui.py",
+        "symbol": "render_quality"
+      },
+      "test": {
+        "path": "tests/test_linguistic.py",
+        "symbol": "test_quality"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Gerçek veri açık"
+    },
+    {
+      "id": "F42",
+      "module": "M05",
+      "title": "Farthest sentences",
+      "control": "En uzak",
+      "backend": {
+        "path": "anlamatlasi/search.py",
+        "symbol": "neighbors"
+      },
+      "ui": {
+        "path": "anlamatlasi/search_ui.py",
+        "symbol": "render_semantic"
+      },
+      "test": {
+        "path": "tests/test_search.py",
+        "symbol": "test_farthest"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Gerçek veri açık"
+    },
+    {
+      "id": "F43",
+      "module": "M10",
+      "title": "Embedding vector inspection",
+      "control": "Vektör grafiği",
+      "backend": {
+        "path": "anlamatlasi/similarity.py",
+        "symbol": "vector_statistics"
+      },
+      "ui": {
+        "path": "anlamatlasi/similarity_ui.py",
+        "symbol": "render_results"
+      },
+      "test": {
+        "path": "tests/test_similarity.py",
+        "symbol": "test_stats"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Gerçek model açık"
+    },
+    {
+      "id": "F44",
+      "module": "M11",
+      "title": "Turkish linguistic experiments",
+      "control": "Deney",
+      "backend": {
+        "path": "anlamatlasi/linguistic.py",
+        "symbol": "evaluate"
+      },
+      "ui": {
+        "path": "anlamatlasi/linguistic_ui.py",
+        "symbol": "render_linguistic"
+      },
+      "test": {
+        "path": "tests/test_linguistic.py",
+        "symbol": "test_ordering"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "Benchmark değil"
+    },
+    {
+      "id": "F45",
+      "module": "M14",
+      "title": "VRAM RAM inference latency",
+      "control": "Performans",
+      "backend": {
+        "path": "anlamatlasi/performance.py",
+        "symbol": "hardware_snapshot"
+      },
+      "ui": {
+        "path": "anlamatlasi/performance_ui.py",
+        "symbol": "render_performance"
+      },
+      "test": {
+        "path": "tests/test_performance.py",
+        "symbol": "test_hardware"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "PARTIAL",
+        "G03": "UNVERIFIED",
+        "G04": "PARTIAL",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "PARTIAL",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "FPS ve uçtan uca süre eksik"
+    }
+  ]
+}

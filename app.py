@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 from anlamatlasi.dataset import parse_dataset, DatasetError
+from anlamatlasi.search import turkish_fold
 
 st.set_page_config(page_title="AnlamAtlası", layout="wide")
 st.title("AnlamAtlası")
@@ -27,6 +28,7 @@ with st.expander("Oturum yönetimi",expanded=False):
 st.caption("Veri Stüdyosu · M02")
 file = st.file_uploader("Yerel veri dosyası", type=["csv", "txt", "json"])
 if file is None and "restored_records" not in st.session_state:
+    st.session_state.pop("dataset_records",None)
     st.info("CSV, TXT veya JSON dosyası yükleyin.")
     st.stop()
 try:
@@ -38,6 +40,7 @@ try:
         column = st.selectbox("Metin sütunu", dataset.columns)
         records = dataset.select_text(column)
 except DatasetError as exc:
+    st.session_state.pop("dataset_records",None)
     st.error(f"Veri doğrulama hatası: {exc}")
     st.stop()
 st.metric("Geçerli metin", len(records))
@@ -48,7 +51,7 @@ frame = pd.DataFrame([{"Satır kimliği": r["row_id"], "Metin": r["text"],
                        **{"Metadata: "+k: str(v) for k,v in r["metadata"].items()}}
                       for r in records])
 if query:
-    frame = frame[frame["Metin"].str.casefold().str.contains(query.casefold(), regex=False)]
+    frame = frame[frame["Metin"].map(turkish_fold).str.contains(turkish_fold(query), regex=False)]
 st.dataframe(frame, use_container_width=True, hide_index=True)
 st.session_state["dataset_records"] = records
 

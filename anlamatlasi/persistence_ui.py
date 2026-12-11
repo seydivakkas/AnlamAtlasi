@@ -34,7 +34,7 @@ def render_session():
             st.error(f"Oturum açılamadı: {exc}")
             return
         for key in list(st.session_state.keys()):
-            if key.endswith("_result") or key.startswith(("document_index:","atlas_selection:","atlas_generation:","visual:","projection:")) or key in ("quality:result","sim:result","ling:result","atlas_selection_scope"):
+            if key.endswith("_result") or key.startswith(("document_index:","atlas_selection:","atlas_generation:","visual:","projection:")) or key in ("quality:result","sim:result","ling:result","atlas_selection_scope","restored_active_selection","new_projection_point"):
                 del st.session_state[key]
         st.session_state["restored_records"]=data["records"]
         st.session_state["dataset_records"]=data["records"]
@@ -46,5 +46,5 @@ def render_session():
         st.session_state["projection:reviewed"]=False
         st.success("Oturum verileri ve ayarları yüklendi. İzdüşümü gerçek modelle yeniden hesaplayın.")
     if st.button("Geri yüklenen veriyi kapat",key="session:close"):
-        for key in ("restored_records","dataset_records","restored_selection","atlas_selected_ids","projection_result"):
+        for key in ("restored_records","dataset_records","restored_selection","atlas_selected_ids","projection_result","restored_active_selection","atlas_selection_scope","new_projection_point"):
             st.session_state.pop(key,None)

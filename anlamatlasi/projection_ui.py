@@ -27,6 +27,7 @@ def render(records):
     texts = [r["text"] for r in records]
     signature = hashlib.sha256(json.dumps([ids, texts, path, device, neighbors, distance, metric, seed, reviewed], ensure_ascii=False).encode()).hexdigest()
     if st.button("Gerçek embedding ve izdüşüm hesapla", disabled=not reviewed):
+        st.session_state.pop("new_projection_point",None)
         st.session_state.pop("quality:result", None)
         st.session_state.pop("semantic_result", None)
         st.session_state.pop("cluster_result", None)
@@ -54,14 +55,18 @@ def render(records):
     mode = st.radio("Görünüm", ["PCA", "UMAP", "Karşılaştırma"], horizontal=True)
     st.caption(f"Model SHA-256: {identity}")
     new_text = st.text_input("Mevcut haritaya yerleştirilecek yeni cümle")
-    new_points = {}
+    stored=st.session_state.get("new_projection_point")
+    new_points=stored[2] if stored and stored[:2]==(signature,new_text) else {}
     if st.button("Yeni cümleyi yerleştir", disabled=not new_text.strip()):
+        st.session_state.pop("new_projection_point",None)
+        new_points={}
         engine = Engine(Settings(Path(path), device=device, allow_custom_code=reviewed))
         try:
             v = engine.encode([new_text], prompt="sts")
             if engine.identity != identity:
                 raise ValueError("Model değişti; haritayı yeniden hesaplayın")
             new_points = {"PCA": pca.transform(v)[0], "UMAP": umap.transform(v)[0]}
+            st.session_state["new_projection_point"]=(signature,new_text,new_points)
         except Exception as exc:
             st.error(str(exc))
         finally:
