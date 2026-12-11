@@ -28,3 +28,21 @@ def load_tasks(path: Path = ROOT / "registry/tasks.json"):
 def manifest():
     return {name: sha256((ROOT / name).read_bytes()).hexdigest()
             for name in ("registry/features.json", "registry/tasks.json")}
+
+
+APPROVED = {
+    "registry/features.json": "registry/approved/features.v1.0.json",
+    "registry/tasks.json": "registry/approved/tasks.m00.v1.0.json",
+}
+
+
+def verify_manifest(root: Path = ROOT):
+    """Compare exact file bytes against the approved baseline using SHA-256."""
+    verified = {}
+    for current, baseline in APPROVED.items():
+        expected = sha256((root / baseline).read_bytes()).hexdigest()
+        actual = sha256((root / current).read_bytes()).hexdigest()
+        if actual != expected:
+            raise ValueError(f"REGISTRY_INTEGRITY_FAILURE: {current}")
+        verified[current] = actual
+    return verified

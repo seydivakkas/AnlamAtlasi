@@ -4,3 +4,6 @@ M00–M14 modülleri sıralı PR zincirinde geliştirilir. M00 ve M01 altyapıd�
 Bilge-embedding-1B, 2048 boyut, PCA/UMAP, Plotly, Streamlit, Türkçe UI, Windows ve çevrimdışı çalışma. Fine-tuning ve üretken LLM kapsam dışı. Ücretli API yok.
 Benzerlik orijinal vektörlerde hesaplanır; 2B uzaklık eşdeğer değildir. Ölçülmemiş sonuç gösterilmez. F31–F34 gerçek özel frontend/yerel entegrasyon gerektirir. Multimodal viewer metin modeline multimodal yetenek kazandırmaz.
 Altı çalışma alanı: Anlam Atlası, Veri Stüdyosu, Benzerlik Laboratuvarı, İzdüşüm Laboratuvarı, Türkçe Dil Laboratuvarı, Sistem ve Performans.
+
+## Kapsam bütünlüğü
+Onaylı v1.0 dosyaları registry/approved altında tutulur. SHA-256 doğrulaması CLI ve CI sırasında çalışır. PR CI ayrıca hedef dalın kayıtlarıyla karşılaştırır; normal geliştirme PR'larında kayıt veya referans değişikliği reddedilir. Onaylı kapsam değişikliği ayrı bir yönetişim kararı ve koruma kuralı güncellemesi gerektirir. Bu mekanizma depo yöneticisinin CI veya koruma kurallarını değiştirmesine karşı mutlak güvenlik sağlamaz. M00 görev defteri sonraki modüllerin ayrı görev kayıtlarıyla genişletilir; mevcut dosya korunur.

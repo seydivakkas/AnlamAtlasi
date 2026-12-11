@@ -1,0 +1,56 @@
+[
+  {
+    "id": "M00.01",
+    "title": "Foundation",
+    "dependencies": []
+  },
+  {
+    "id": "M00.02",
+    "title": "Feature registry",
+    "dependencies": [
+      "M00.01"
+    ]
+  },
+  {
+    "id": "M00.03",
+    "title": "Dependency DAG",
+    "dependencies": [
+      "M00.02"
+    ]
+  },
+  {
+    "id": "M00.04",
+    "title": "Execution state machine",
+    "dependencies": [
+      "M00.03"
+    ]
+  },
+  {
+    "id": "M00.05",
+    "title": "Configuration and offline policy",
+    "dependencies": [
+      "M00.04"
+    ]
+  },
+  {
+    "id": "M00.06",
+    "title": "Structured errors",
+    "dependencies": [
+      "M00.05"
+    ]
+  },
+  {
+    "id": "M00.07",
+    "title": "Reproducibility manifest",
+    "dependencies": [
+      "M00.06"
+    ]
+  },
+  {
+    "id": "M00.08",
+    "title": "Unit tests and CI",
+    "dependencies": [
+      "M00.07"
+    ]
+  }
+]
