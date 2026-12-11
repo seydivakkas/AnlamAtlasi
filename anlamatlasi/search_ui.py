@@ -21,7 +21,7 @@ def show_results(records, results):
         "Kosinüs benzerliği":r["similarity"],"Kosinüs uzaklığı":r["distance"]} for r in results]),hide_index=True)
     st.caption("Benzerlik doğruluk olasılığı değildir; uzaklık zıt anlamı garanti etmez.")
 
-def render_semantic(records, vectors, signature, settings, identity, selected):
+def render_semantic(records, vectors, signature, settings, identity, selected, visible_ids=None):
     st.subheader("Anlamsal arama ve komşular")
     ids = [r["row_id"] for r in records]
     texts = [r["text"] for r in records]
@@ -31,7 +31,9 @@ def render_semantic(records, vectors, signature, settings, identity, selected):
     default = ids.index(selected[0]) if selected and selected[0] in choices else 0
     row = st.selectbox("Referans cümle",ids,index=default,format_func=lambda r: choices[r],key="neighbor:"+signature+":"+str(default))
     direction = st.radio("Komşuluk",["En yakın","En uzak"],horizontal=True)
-    show_results(records,index.neighbors(row,k,direction=="En uzak"))
+    allowed = set(ids if visible_ids is None else visible_ids)
+    ranked = index.neighbors(row,len(ids),direction=="En uzak")
+    show_results(records,[r for r in ranked if r["row_id"] in allowed][:k])
     q = st.text_input("Türkçe anlamsal sorgu",key="semantic_query")
     cache_key = "document_index:"+signature+":"+identity
     result_key = "semantic_result"
@@ -50,7 +52,7 @@ def render_semantic(records, vectors, signature, settings, identity, selected):
                         del st.session_state[key]
                 st.session_state[cache_key] = doc_index
             query_vector = engine.encode([q],prompt="query")[0]
-            results = doc_index.rank(query_vector,k,role="query")
+            results = doc_index.rank(query_vector,len(ids),role="query")
             st.session_state[result_key] = (signature,identity,q,k,results)
         except Exception as exc:
             st.error(f"Arama başarısız: {type(exc).__name__}: {exc}")
@@ -58,4 +60,4 @@ def render_semantic(records, vectors, signature, settings, identity, selected):
             engine.close()
     result = st.session_state.get(result_key)
     if result and result[:4] == (signature,identity,q,k):
-        show_results(records,result[4])
+        show_results(records,[r for r in result[4] if r["row_id"] in allowed][:k])

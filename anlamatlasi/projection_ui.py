@@ -83,7 +83,13 @@ def render(records):
     active_projection = pca if atlas_model == "PCA" else umap
     from .density_ui import render_density
     grid, flagged = render_density(records, vectors, active_projection, signature, identity)
-    render_atlas(atlas_records, active_projection, signature, preferred_category=cluster_key, density=grid, outlier_ids=flagged)
+    from .linked_ui import controls, chart_panel
+    filtered = controls(atlas_records, signature)
+    prior = st.session_state.get("atlas_selected_ids", ()) if st.session_state.get("atlas_selection_scope")==signature else ()
+    linked = chart_panel(filtered, signature, prior)
+    visible = tuple(r["row_id"] for r in linked)
+    render_atlas(atlas_records, active_projection, signature, preferred_category=cluster_key, density=grid, outlier_ids=flagged, visible_ids=visible)
+    st.caption("Filtreli görünümde tam veri KDE konturu gizlenir; model ve izdüşüm yeniden hesaplanmaz.")
 
     from .search_ui import render_semantic
-    render_semantic(records, vectors, signature, Settings(Path(path), device=device, allow_custom_code=reviewed), identity, st.session_state.get("atlas_selected_ids", ()))
+    render_semantic(records, vectors, signature, Settings(Path(path), device=device, allow_custom_code=reviewed), identity, st.session_state.get("atlas_selected_ids", ()), visible_ids=visible)
