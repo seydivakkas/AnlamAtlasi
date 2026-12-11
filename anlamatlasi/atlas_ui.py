@@ -3,7 +3,7 @@ import pandas as pd
 import streamlit as st
 from .atlas import build_atlas, selected_ids, selected_records
 
-def render_atlas(records, projection, revision, preferred_category=None):
+def render_atlas(records, projection, revision, preferred_category=None, density=None, outlier_ids=()):
     st.subheader("Etkileşimli Anlam Atlası")
     st.caption("Görsel yakınlık, orijinal embedding benzerliği değildir.")
     keys = sorted({k for r in records for k in r["metadata"]})
@@ -17,6 +17,18 @@ def render_atlas(records, projection, revision, preferred_category=None):
         st.session_state[state_key] = ()
         st.session_state[generation_key] = st.session_state.get(generation_key,0)+1
     fig = build_atlas(records, projection.coordinates, projection.row_ids, category, mode, scope)
+    if density is not None:
+        from .density import contour_trace
+        fig.add_trace(contour_trace(density))
+    if outlier_ids:
+        import plotly.graph_objects as go
+        lookup = {r["row_id"]:r["text"] for r in records}
+        flagged = set(outlier_ids)
+        indices = [i for i,key in enumerate(projection.row_ids) if key in flagged]
+        fig.add_trace(go.Scattergl(x=projection.coordinates[indices,0],y=projection.coordinates[indices,1],
+            mode="markers",name="LOF adayları",marker={"symbol":"diamond-open","size":13,"color":"#C65B43"},
+            customdata=[[projection.row_ids[i]] for i in indices],text=[lookup[projection.row_ids[i]] for i in indices],
+            hovertemplate="%{text}<extra>LOF adayı</extra>"))
     event = st.plotly_chart(fig, key="atlas:"+scope+":"+str(category)+":"+str(st.session_state.get(generation_key,0)),
         on_select="rerun", selection_mode=("points","box","lasso"), use_container_width=True,
         config={"scrollZoom":True,"displayModeBar":True,"displaylogo":False})

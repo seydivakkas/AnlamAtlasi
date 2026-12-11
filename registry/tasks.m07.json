@@ -1,0 +1,65 @@
+[
+  {
+    "id": "M07.01",
+    "title": "Density configuration",
+    "dependencies": [
+      "M06.09"
+    ]
+  },
+  {
+    "id": "M07.02",
+    "title": "Gaussian KDE",
+    "dependencies": [
+      "M07.01"
+    ]
+  },
+  {
+    "id": "M07.03",
+    "title": "Density grid",
+    "dependencies": [
+      "M07.02"
+    ]
+  },
+  {
+    "id": "M07.04",
+    "title": "Plotly contours",
+    "dependencies": [
+      "M07.03"
+    ]
+  },
+  {
+    "id": "M07.05",
+    "title": "Local Outlier Factor",
+    "dependencies": [
+      "M07.04"
+    ]
+  },
+  {
+    "id": "M07.06",
+    "title": "Outlier inspection",
+    "dependencies": [
+      "M07.05"
+    ]
+  },
+  {
+    "id": "M07.07",
+    "title": "Atlas integration",
+    "dependencies": [
+      "M07.06"
+    ]
+  },
+  {
+    "id": "M07.08",
+    "title": "Streamlit panel",
+    "dependencies": [
+      "M07.07"
+    ]
+  },
+  {
+    "id": "M07.09",
+    "title": "Tests and CI",
+    "dependencies": [
+      "M07.08"
+    ]
+  }
+]
