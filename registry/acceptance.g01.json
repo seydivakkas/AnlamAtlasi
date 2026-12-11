@@ -1352,6 +1352,36 @@
         "G09": "UNVERIFIED"
       },
       "note": "FPS ve uçtan uca süre eksik"
+    },
+    {
+      "id": "F46",
+      "module": "M08",
+      "title": "Dynamic dashboard layout",
+      "control": "Dashboard düzenleme",
+      "backend": {
+        "path": "anlamatlasi/dashboard.py",
+        "symbol": "validate_layout"
+      },
+      "ui": {
+        "path": "anlamatlasi/dashboard_ui.py",
+        "symbol": "render_dashboard"
+      },
+      "test": {
+        "path": "tests/test_dashboard.py",
+        "symbol": "test_layout"
+      },
+      "gates": {
+        "G01": "UNVERIFIED",
+        "G02": "UNVERIFIED",
+        "G03": "UNVERIFIED",
+        "G04": "UNVERIFIED",
+        "G05": "UNVERIFIED",
+        "G06": "UNVERIFIED",
+        "G07": "UNVERIFIED",
+        "G08": "DEFERRED",
+        "G09": "UNVERIFIED"
+      },
+      "note": "İlk sürüm düğmelerle yerleşim; sürükle bırak ve tarayıcı kabulü açık."
     }
   ]
 }

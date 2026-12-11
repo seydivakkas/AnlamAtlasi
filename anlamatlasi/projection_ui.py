@@ -117,6 +117,9 @@ def render_atlas_section(records,vectors,signature,identity,pca,umap,path,device
     grid, flagged = render_density(records, vectors, active_projection, signature, identity)
     from .linked_ui import controls, chart_panel
     filtered = controls(atlas_records, signature)
+    from .dashboard_ui import render_dashboard
+    with st.expander("Dashboard Stüdyosu"):
+        filtered=render_dashboard(filtered,signature)
     prior = st.session_state.get("atlas_selected_ids", ()) if st.session_state.get("atlas_selection_scope")==signature else ()
     linked, summary_config = chart_panel(filtered, signature, prior, defer_summary=True)
     visible = tuple(r["row_id"] for r in linked)

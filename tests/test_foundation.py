@@ -7,7 +7,7 @@ from anlamatlasi.orchestrator import Task, Orchestrator, State
 
 class FoundationTests(unittest.TestCase):
     def test_scope(self):
-        self.assertEqual(len(load_features()), 45)
+        self.assertEqual(len(load_features()), 46)
 
     def test_tasks(self):
         self.assertEqual(len(load_tasks()), 8)
