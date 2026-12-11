@@ -1,0 +1,72 @@
+[
+  {
+    "id": "M12.01",
+    "title": "Selection export",
+    "dependencies": [
+      "M11.10"
+    ]
+  },
+  {
+    "id": "M12.02",
+    "title": "CSV",
+    "dependencies": [
+      "M12.01"
+    ]
+  },
+  {
+    "id": "M12.03",
+    "title": "JSON",
+    "dependencies": [
+      "M12.02"
+    ]
+  },
+  {
+    "id": "M12.04",
+    "title": "HTML",
+    "dependencies": [
+      "M12.03"
+    ]
+  },
+  {
+    "id": "M12.05",
+    "title": "Session schema",
+    "dependencies": [
+      "M12.04"
+    ]
+  },
+  {
+    "id": "M12.06",
+    "title": "Serialization",
+    "dependencies": [
+      "M12.05"
+    ]
+  },
+  {
+    "id": "M12.07",
+    "title": "Validation restore",
+    "dependencies": [
+      "M12.06"
+    ]
+  },
+  {
+    "id": "M12.08",
+    "title": "Streamlit UI",
+    "dependencies": [
+      "M12.07"
+    ]
+  },
+  {
+    "id": "M12.09",
+    "title": "UI traceability",
+    "dependencies": [
+      "M12.08"
+    ]
+  },
+  {
+    "id": "M12.10",
+    "title": "Tests CI",
+    "dependencies": [
+      "M12.09"
+    ]
+  }
+]

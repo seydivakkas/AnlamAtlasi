@@ -15,12 +15,14 @@ def render(records):
         st.warning("PCA ve UMAP karşılaştırması için en az dört kayıt gerekli.")
         return
     path = st.text_input("Yerel Bilge model dizini", "models/Bilge-embedding-1B")
-    reviewed = st.checkbox("Yerel modelin özel Python kodlarını inceledim")
+    reviewed = st.checkbox("Yerel modelin özel Python kodlarını inceledim",key="projection:reviewed")
     device = st.selectbox("İşlem birimi", ["auto", "cpu", "cuda"])
-    neighbors = st.slider("UMAP n_neighbors", 2, min(100, len(records)-1), min(15, len(records)-1))
-    distance = st.slider("UMAP min_dist", 0.0, 1.0, 0.1, 0.05)
-    metric = st.selectbox("UMAP metriği", ["cosine", "euclidean", "manhattan"])
-    seed = int(st.number_input("Random seed", 0, 2**32-1, 42))
+    saved=st.session_state.get("saved_projection",{})
+    neighbors = st.slider("UMAP n_neighbors", 2, min(100, len(records)-1), min(saved.get("neighbors",15),100,len(records)-1),key="projection:neighbors")
+    distance = st.slider("UMAP min_dist", 0.0, 1.0, float(saved.get("distance",.1)), 0.05,key="projection:distance")
+    metric = st.selectbox("UMAP metriği", ["cosine", "euclidean", "manhattan"],index=["cosine","euclidean","manhattan"].index(saved.get("metric","cosine")),key="projection:metric")
+    seed = int(st.number_input("Random seed", 0, 2**32-1, saved.get("seed",42),key="projection:seed"))
+    st.session_state["saved_projection"]={"neighbors":neighbors,"distance":distance,"metric":metric,"seed":seed}
     ids = [r["row_id"] for r in records]
     texts = [r["text"] for r in records]
     signature = hashlib.sha256(json.dumps([ids, texts, path, device, neighbors, distance, metric, seed, reviewed], ensure_ascii=False).encode()).hexdigest()

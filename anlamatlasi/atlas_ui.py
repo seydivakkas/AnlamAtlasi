@@ -18,6 +18,8 @@ def render_atlas(records, projection, revision, preferred_category=None, density
     generation_key = "atlas_generation:" + scope
     if st.button("Seçimi temizle", key="clear:"+scope):
         st.session_state[state_key] = ()
+        st.session_state.pop("restored_active_selection",None)
+        st.session_state.pop("restored_selection",None)
         st.session_state[generation_key] = st.session_state.get(generation_key,0)+1
     visible = set(projection.row_ids if visible_ids is None else visible_ids)
     indices = [i for i,key in enumerate(projection.row_ids) if key in visible]
@@ -51,10 +53,20 @@ def render_atlas(records, projection, revision, preferred_category=None, density
         on_select="rerun", selection_mode=("points","box","lasso"), use_container_width=True,
         config={"scrollZoom":True,"displayModeBar":True,"displaylogo":False})
     ids = selected_ids(event, visible_order)
+    restored=st.session_state.pop("restored_selection",())
+    if restored and not ids:
+        ids=tuple(i for i in restored if i in visible_order)
+        st.session_state["restored_active_selection"]=ids
+    elif ids:
+        st.session_state.pop("restored_active_selection",None)
+    elif st.session_state.get("restored_active_selection"):
+        ids=tuple(i for i in st.session_state["restored_active_selection"] if i in visible_order)
     st.session_state[state_key] = ids
     st.session_state["atlas_selected_ids"] = ids
     st.session_state["atlas_selection_scope"] = revision
     st.metric("Seçili kayıt", len(ids))
+    from .persistence_ui import render_exports
+    render_exports(records,ids,fig)
     rows = selected_records(records, ids)
     if rows:
         st.dataframe(pd.DataFrame([{"Satır kimliği":r["row_id"],"Metin":r["text"]} for r in rows]), hide_index=True)
