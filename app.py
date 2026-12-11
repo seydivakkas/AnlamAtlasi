@@ -5,7 +5,11 @@ from anlamatlasi.dataset import parse_dataset, DatasetError
 st.set_page_config(page_title="AnlamAtlası", layout="wide")
 st.title("AnlamAtlası")
 from anlamatlasi.similarity_ui import render_similarity
-workspace=st.sidebar.radio("Çalışma alanı",["Veri Stüdyosu","Benzerlik Laboratuvarı"])
+from anlamatlasi.linguistic_ui import render_linguistic
+workspace=st.sidebar.radio("Çalışma alanı",["Veri Stüdyosu","Benzerlik Laboratuvarı","Türkçe Dil Laboratuvarı"])
+if workspace=="Türkçe Dil Laboratuvarı":
+    render_linguistic()
+    st.stop()
 if workspace=="Benzerlik Laboratuvarı":
     render_similarity(st.session_state.get("dataset_records",()))
     st.stop()
