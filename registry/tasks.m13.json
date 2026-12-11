@@ -1,0 +1,107 @@
+[
+  {
+    "id": "M13.01",
+    "title": "Capability detection",
+    "dependencies": [
+      "M12.10"
+    ]
+  },
+  {
+    "id": "M13.02",
+    "title": "GPU buffers",
+    "dependencies": [
+      "M13.01"
+    ]
+  },
+  {
+    "id": "M13.03",
+    "title": "WGSL points",
+    "dependencies": [
+      "M13.02"
+    ]
+  },
+  {
+    "id": "M13.04",
+    "title": "Renderer selection",
+    "dependencies": [
+      "M13.03"
+    ]
+  },
+  {
+    "id": "M13.05",
+    "title": "Weighted OIT",
+    "dependencies": [
+      "M13.04"
+    ]
+  },
+  {
+    "id": "M13.06",
+    "title": "Composition",
+    "dependencies": [
+      "M13.05"
+    ]
+  },
+  {
+    "id": "M13.07",
+    "title": "OIT UI",
+    "dependencies": [
+      "M13.06"
+    ]
+  },
+  {
+    "id": "M13.08",
+    "title": "Images",
+    "dependencies": [
+      "M13.07"
+    ]
+  },
+  {
+    "id": "M13.09",
+    "title": "Audio video",
+    "dependencies": [
+      "M13.08"
+    ]
+  },
+  {
+    "id": "M13.10",
+    "title": "Metadata association",
+    "dependencies": [
+      "M13.09"
+    ]
+  },
+  {
+    "id": "M13.11",
+    "title": "MCP server",
+    "dependencies": [
+      "M13.10"
+    ]
+  },
+  {
+    "id": "M13.12",
+    "title": "MCP tools",
+    "dependencies": [
+      "M13.11"
+    ]
+  },
+  {
+    "id": "M13.13",
+    "title": "MCP panel",
+    "dependencies": [
+      "M13.12"
+    ]
+  },
+  {
+    "id": "M13.14",
+    "title": "UI traceability",
+    "dependencies": [
+      "M13.13"
+    ]
+  },
+  {
+    "id": "M13.15",
+    "title": "Tests CI",
+    "dependencies": [
+      "M13.14"
+    ]
+  }
+]

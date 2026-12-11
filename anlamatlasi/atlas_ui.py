@@ -27,6 +27,18 @@ def render_atlas(records, projection, revision, preferred_category=None, density
     visible_order = [projection.row_ids[i] for i in indices]
     fig = build_atlas(visible_rows, projection.coordinates[indices], visible_order, category, mode, scope)
     style_points(fig, visual)
+    renderer=st.radio("Çizim motoru",["Plotly / WebGL","WebGPU / WGSL"],horizontal=True,key="atlas:renderer")
+    if renderer=="WebGPU / WGSL":
+        from .advanced_ui import render_gpu
+        palette=["#4285F4","#159F91","#D99130","#9474D0","#C65B43"]
+        mapping={}
+        for j,trace in enumerate(fig.data):
+            c=palette[j%len(palette)]
+            rgb=[int(c[i:i+2],16)/255 for i in (1,3,5)]
+            for data in trace.customdata:
+                mapping[data[0]]=rgb
+        render_gpu(projection.coordinates[indices],visible_order,visual,[mapping[i] for i in visible_order])
+        st.caption("Aşağıdaki Plotly atlası seçim ve analiz katmanları için kullanılabilir.")
     if visual.contours and density is not None and len(visible)==len(projection.row_ids):
         from .density import contour_trace
         fig.add_trace(contour_trace(density))

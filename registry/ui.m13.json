@@ -1,0 +1,30 @@
+[
+  {
+    "id": "F31",
+    "workspace": "Anlam Atlası",
+    "control": "Çizim motoru",
+    "handler": "render_gpu",
+    "test": "test_shader_source"
+  },
+  {
+    "id": "F32",
+    "workspace": "Anlam Atlası",
+    "control": "WBOIT / çizim sırası",
+    "handler": "frontend/webgpu.html",
+    "test": "test_shader_source"
+  },
+  {
+    "id": "F33",
+    "workspace": "Gelişmiş Entegrasyon",
+    "control": "Yerel medya seç",
+    "handler": "media_matches",
+    "test": "test_media"
+  },
+  {
+    "id": "F34",
+    "workspace": "Gelişmiş Entegrasyon",
+    "control": "MCP araçlarını doğrula",
+    "handler": "mcp_server",
+    "test": "test_mcp_tools"
+  }
+]
