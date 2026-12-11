@@ -1,0 +1,23 @@
+[
+  {
+    "id": "F16",
+    "workspace": "Anlam Atlası",
+    "control": "Seçili kayıtları CSV/JSON indir",
+    "handler": "render_exports",
+    "test": "test_csv"
+  },
+  {
+    "id": "F29",
+    "workspace": "Anlam Atlası",
+    "control": "Atlas grafiğini HTML indir",
+    "handler": "chart_html",
+    "test": "test_html"
+  },
+  {
+    "id": "F30",
+    "workspace": "Veri Stüdyosu",
+    "control": "Oturumu kaydet / geri yükle",
+    "handler": "render_session",
+    "test": "test_roundtrip"
+  }
+]

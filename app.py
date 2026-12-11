@@ -13,20 +13,28 @@ if workspace=="Türkçe Dil Laboratuvarı":
 if workspace=="Benzerlik Laboratuvarı":
     render_similarity(st.session_state.get("dataset_records",()))
     st.stop()
+from anlamatlasi.persistence_ui import render_session
+with st.expander("Oturum yönetimi",expanded=False):
+    render_session()
 st.caption("Veri Stüdyosu · M02")
 file = st.file_uploader("Yerel veri dosyası", type=["csv", "txt", "json"])
-if file is None:
+if file is None and "restored_records" not in st.session_state:
     st.info("CSV, TXT veya JSON dosyası yükleyin.")
     st.stop()
 try:
-    dataset = parse_dataset(file.getvalue(), file.name)
-    column = st.selectbox("Metin sütunu", dataset.columns)
-    records = dataset.select_text(column)
+    if "restored_records" in st.session_state:
+        records=st.session_state["restored_records"]
+        st.caption("Geri yüklenen oturum verisi kullanılıyor. Yeni dosya için oturumu kapatın.")
+    else:
+        dataset = parse_dataset(file.getvalue(), file.name)
+        column = st.selectbox("Metin sütunu", dataset.columns)
+        records = dataset.select_text(column)
 except DatasetError as exc:
     st.error(f"Veri doğrulama hatası: {exc}")
     st.stop()
 st.metric("Geçerli metin", len(records))
-st.caption(f"Atlanan kayıt: {len(dataset.rows)-len(records)}")
+if "restored_records" not in st.session_state:
+    st.caption(f"Atlanan kayıt: {len(dataset.rows)-len(records)}")
 query = st.text_input("Tabloda ara")
 frame = pd.DataFrame([{"Satır kimliği": r["row_id"], "Metin": r["text"],
                        **{"Metadata: "+k: str(v) for k,v in r["metadata"].items()}}
