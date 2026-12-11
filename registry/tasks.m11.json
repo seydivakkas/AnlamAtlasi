@@ -1,0 +1,72 @@
+[
+  {
+    "id": "M11.01",
+    "title": "Trustworthiness",
+    "dependencies": [
+      "M10.10"
+    ]
+  },
+  {
+    "id": "M11.02",
+    "title": "Projection comparison",
+    "dependencies": [
+      "M11.01"
+    ]
+  },
+  {
+    "id": "M11.03",
+    "title": "Experiment registry",
+    "dependencies": [
+      "M11.02"
+    ]
+  },
+  {
+    "id": "M11.04",
+    "title": "Controlled pairs",
+    "dependencies": [
+      "M11.03"
+    ]
+  },
+  {
+    "id": "M11.05",
+    "title": "Comparative engine",
+    "dependencies": [
+      "M11.04"
+    ]
+  },
+  {
+    "id": "M11.06",
+    "title": "Category evaluation",
+    "dependencies": [
+      "M11.05"
+    ]
+  },
+  {
+    "id": "M11.07",
+    "title": "Custom experiment",
+    "dependencies": [
+      "M11.06"
+    ]
+  },
+  {
+    "id": "M11.08",
+    "title": "Streamlit UI",
+    "dependencies": [
+      "M11.07"
+    ]
+  },
+  {
+    "id": "M11.09",
+    "title": "UI traceability",
+    "dependencies": [
+      "M11.08"
+    ]
+  },
+  {
+    "id": "M11.10",
+    "title": "Tests CI",
+    "dependencies": [
+      "M11.09"
+    ]
+  }
+]

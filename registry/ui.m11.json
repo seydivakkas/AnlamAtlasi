@@ -1,0 +1,16 @@
+[
+  {
+    "id": "F41",
+    "workspace": "İzdüşüm Laboratuvarı",
+    "control": "PCA ve UMAP kalitesini ölç",
+    "handler": "projection_quality",
+    "test": "test_quality_controls"
+  },
+  {
+    "id": "F44",
+    "workspace": "Türkçe Dil Laboratuvarı",
+    "control": "Deney modu / kategori / özel deney",
+    "handler": "evaluate",
+    "test": "test_experiment_controls"
+  }
+]

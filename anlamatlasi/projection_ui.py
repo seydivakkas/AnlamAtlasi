@@ -25,6 +25,7 @@ def render(records):
     texts = [r["text"] for r in records]
     signature = hashlib.sha256(json.dumps([ids, texts, path, device, neighbors, distance, metric, seed, reviewed], ensure_ascii=False).encode()).hexdigest()
     if st.button("Gerçek embedding ve izdüşüm hesapla", disabled=not reviewed):
+        st.session_state.pop("quality:result", None)
         st.session_state.pop("semantic_result", None)
         st.session_state.pop("cluster_result", None)
         st.session_state.pop("density_result", None)
@@ -75,6 +76,9 @@ def render(records):
             point = new_points[name]
             fig.add_scatter(x=[point[0]], y=[point[1]], mode="markers", name="Yeni cümle", marker={"size":12,"symbol":"diamond"}, text=[new_text])
         col.plotly_chart(fig, use_container_width=True, key="projection_"+name)
+
+    from .linguistic_ui import render_quality
+    render_quality(vectors,pca,umap,signature,identity)
 
     from .atlas_ui import render_atlas
     atlas_model = st.radio("Atlas izdüşümü", ["PCA", "UMAP"], horizontal=True)
