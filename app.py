@@ -27,6 +27,10 @@ if query:
 st.dataframe(frame, use_container_width=True, hide_index=True)
 st.session_state["dataset_records"] = records
 
+from anlamatlasi.search_ui import render_literal
+with st.expander("Tam Metin Arama", expanded=False):
+    render_literal(records)
+
 from anlamatlasi.projection_ui import render
 with st.expander("İzdüşüm Laboratuvarı", expanded=False):
     render(records)

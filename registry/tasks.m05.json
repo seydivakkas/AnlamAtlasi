@@ -1,0 +1,51 @@
+[
+  {
+    "id": "M05.01",
+    "title": "Exact cosine index",
+    "dependencies": [
+      "M04.10"
+    ]
+  },
+  {
+    "id": "M05.02",
+    "title": "Nearest neighbors",
+    "dependencies": [
+      "M05.01"
+    ]
+  },
+  {
+    "id": "M05.03",
+    "title": "Query document retrieval",
+    "dependencies": [
+      "M05.02"
+    ]
+  },
+  {
+    "id": "M05.04",
+    "title": "Turkish literal search",
+    "dependencies": [
+      "M05.03"
+    ]
+  },
+  {
+    "id": "M05.05",
+    "title": "Farthest neighbors",
+    "dependencies": [
+      "M05.04"
+    ]
+  },
+  {
+    "id": "M05.06",
+    "title": "Atlas integration",
+    "dependencies": [
+      "M05.05"
+    ]
+  },
+  {
+    "id": "M05.07",
+    "title": "Tests and CI",
+    "dependencies": [
+      "M05.06"
+    ]
+  }
+]

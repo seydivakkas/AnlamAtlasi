@@ -3,11 +3,11 @@ import pandas as pd
 import streamlit as st
 from .atlas import build_atlas, selected_ids, selected_records
 
-def render_atlas(records, projection, revision):
+def render_atlas(records, projection, revision, preferred_category=None):
     st.subheader("Etkileşimli Anlam Atlası")
     st.caption("Görsel yakınlık, orijinal embedding benzerliği değildir.")
     keys = sorted({k for r in records for k in r["metadata"]})
-    category = st.selectbox("Kategori sütunu", [None, *keys], format_func=lambda x: "Renklendirme yok" if x is None else x)
+    category = st.selectbox("Kategori sütunu", [None, *keys], index=keys.index(preferred_category)+1 if preferred_category in keys else 0, format_func=lambda x: "Renklendirme yok" if x is None else x)
     mode = st.radio("Harita aracı", ["pan","zoom","select","lasso"], horizontal=True,
         format_func=lambda x: {"pan":"Kaydır","zoom":"Yakınlaştır","select":"Dikdörtgen","lasso":"Serbest seçim"}[x])
     scope = revision + ":" + projection.config.method

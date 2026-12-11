@@ -25,13 +25,18 @@ def render(records):
     texts = [r["text"] for r in records]
     signature = hashlib.sha256(json.dumps([ids, texts, path, device, neighbors, distance, metric, seed, reviewed], ensure_ascii=False).encode()).hexdigest()
     if st.button("Gerçek embedding ve izdüşüm hesapla", disabled=not reviewed):
+        st.session_state.pop("semantic_result", None)
+        st.session_state.pop("cluster_result", None)
+        for key in list(st.session_state.keys()):
+            if key.startswith("document_index:"):
+                del st.session_state[key]
         st.session_state.pop("projection_result", None)
         engine = Engine(Settings(Path(path), device=device, allow_custom_code=reviewed))
         try:
             with st.spinner("Bilge ve izdüşüm hesaplanıyor"):
                 vectors = engine.encode(texts, prompt="sts")
                 pca, umap = compare(vectors, ids, ProjectionConfig("UMAP", neighbors, distance, metric, seed))
-                st.session_state["projection_result"] = (signature, pca, umap, engine.identity)
+                st.session_state["projection_result"] = (signature, pca, umap, engine.identity, vectors)
         except Exception as exc:
             st.error(f"Hesaplama başarısız: {type(exc).__name__}: {exc}")
         finally:
@@ -40,7 +45,7 @@ def render(records):
     if not result or result[0] != signature:
         st.info("Güncel ayarlarla gerçek model çıktısı henüz hesaplanmadı.")
         return
-    _, pca, umap, identity = result
+    _, pca, umap, identity, vectors = result
     mode = st.radio("Görünüm", ["PCA", "UMAP", "Karşılaştırma"], horizontal=True)
     st.caption(f"Model SHA-256: {identity}")
     new_text = st.text_input("Mevcut haritaya yerleştirilecek yeni cümle")
@@ -71,4 +76,9 @@ def render(records):
 
     from .atlas_ui import render_atlas
     atlas_model = st.radio("Atlas izdüşümü", ["PCA", "UMAP"], horizontal=True)
-    render_atlas(records, pca if atlas_model == "PCA" else umap, signature)
+    from .clustering_ui import render_clusters
+    atlas_records, cluster_key = render_clusters(records, vectors, signature, identity)
+    render_atlas(atlas_records, pca if atlas_model == "PCA" else umap, signature, preferred_category=cluster_key)
+
+    from .search_ui import render_semantic
+    render_semantic(records, vectors, signature, Settings(Path(path), device=device, allow_custom_code=reviewed), identity, st.session_state.get("atlas_selected_ids", ()))
