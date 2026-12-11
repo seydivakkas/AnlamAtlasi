@@ -68,3 +68,7 @@ def render(records):
             point = new_points[name]
             fig.add_scatter(x=[point[0]], y=[point[1]], mode="markers", name="Yeni cümle", marker={"size":12,"symbol":"diamond"}, text=[new_text])
         col.plotly_chart(fig, use_container_width=True, key="projection_"+name)
+
+    from .atlas_ui import render_atlas
+    atlas_model = st.radio("Atlas izdüşümü", ["PCA", "UMAP"], horizontal=True)
+    render_atlas(records, pca if atlas_model == "PCA" else umap, signature)

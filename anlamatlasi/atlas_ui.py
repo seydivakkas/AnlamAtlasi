@@ -1,0 +1,29 @@
+"""Streamlit atlas view; selection payloads resolve by stable record ID."""
+import pandas as pd
+import streamlit as st
+from .atlas import build_atlas, selected_ids, selected_records
+
+def render_atlas(records, projection, revision):
+    st.subheader("Etkileşimli Anlam Atlası")
+    st.caption("Görsel yakınlık, orijinal embedding benzerliği değildir.")
+    keys = sorted({k for r in records for k in r["metadata"]})
+    category = st.selectbox("Kategori sütunu", [None, *keys], format_func=lambda x: "Renklendirme yok" if x is None else x)
+    mode = st.radio("Harita aracı", ["pan","zoom","select","lasso"], horizontal=True,
+        format_func=lambda x: {"pan":"Kaydır","zoom":"Yakınlaştır","select":"Dikdörtgen","lasso":"Serbest seçim"}[x])
+    scope = revision + ":" + projection.config.method
+    state_key = "atlas_selection:" + scope
+    generation_key = "atlas_generation:" + scope
+    if st.button("Seçimi temizle", key="clear:"+scope):
+        st.session_state[state_key] = ()
+        st.session_state[generation_key] = st.session_state.get(generation_key,0)+1
+    fig = build_atlas(records, projection.coordinates, projection.row_ids, category, mode, scope)
+    event = st.plotly_chart(fig, key="atlas:"+scope+":"+str(category)+":"+str(st.session_state.get(generation_key,0)),
+        on_select="rerun", selection_mode=("points","box","lasso"), use_container_width=True,
+        config={"scrollZoom":True,"displayModeBar":True,"displaylogo":False})
+    ids = selected_ids(event, projection.row_ids)
+    st.session_state[state_key] = ids
+    st.session_state["atlas_selected_ids"] = ids
+    st.metric("Seçili kayıt", len(ids))
+    rows = selected_records(records, ids)
+    if rows:
+        st.dataframe(pd.DataFrame([{"Satır kimliği":r["row_id"],"Metin":r["text"]} for r in rows]), hide_index=True)

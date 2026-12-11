@@ -1,0 +1,72 @@
+[
+  {
+    "id": "M04.01",
+    "title": "Interactive scatter",
+    "dependencies": [
+      "M03.08"
+    ]
+  },
+  {
+    "id": "M04.02",
+    "title": "Zoom and pan",
+    "dependencies": [
+      "M04.01"
+    ]
+  },
+  {
+    "id": "M04.03",
+    "title": "Tooltip",
+    "dependencies": [
+      "M04.02"
+    ]
+  },
+  {
+    "id": "M04.04",
+    "title": "Single selection",
+    "dependencies": [
+      "M04.03"
+    ]
+  },
+  {
+    "id": "M04.05",
+    "title": "Box selection",
+    "dependencies": [
+      "M04.04"
+    ]
+  },
+  {
+    "id": "M04.06",
+    "title": "Lasso selection",
+    "dependencies": [
+      "M04.05"
+    ]
+  },
+  {
+    "id": "M04.07",
+    "title": "Category coloring",
+    "dependencies": [
+      "M04.06"
+    ]
+  },
+  {
+    "id": "M04.08",
+    "title": "Selection identity",
+    "dependencies": [
+      "M04.07"
+    ]
+  },
+  {
+    "id": "M04.09",
+    "title": "Streamlit integration",
+    "dependencies": [
+      "M04.08"
+    ]
+  },
+  {
+    "id": "M04.10",
+    "title": "Tests and CI",
+    "dependencies": [
+      "M04.09"
+    ]
+  }
+]
