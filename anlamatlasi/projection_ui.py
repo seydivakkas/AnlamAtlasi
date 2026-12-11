@@ -26,6 +26,7 @@ def render(records):
     signature = hashlib.sha256(json.dumps([ids, texts, path, device, neighbors, distance, metric, seed, reviewed], ensure_ascii=False).encode()).hexdigest()
     if st.button("Gerçek embedding ve izdüşüm hesapla", disabled=not reviewed):
         st.session_state.pop("semantic_result", None)
+        st.session_state.pop("cluster_result", None)
         for key in list(st.session_state.keys()):
             if key.startswith("document_index:"):
                 del st.session_state[key]
@@ -75,7 +76,9 @@ def render(records):
 
     from .atlas_ui import render_atlas
     atlas_model = st.radio("Atlas izdüşümü", ["PCA", "UMAP"], horizontal=True)
-    render_atlas(records, pca if atlas_model == "PCA" else umap, signature)
+    from .clustering_ui import render_clusters
+    atlas_records, cluster_key = render_clusters(records, vectors, signature, identity)
+    render_atlas(atlas_records, pca if atlas_model == "PCA" else umap, signature, preferred_category=cluster_key)
 
     from .search_ui import render_semantic
     render_semantic(records, vectors, signature, Settings(Path(path), device=device, allow_custom_code=reviewed), identity, st.session_state.get("atlas_selected_ids", ()))
