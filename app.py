@@ -6,7 +6,11 @@ st.set_page_config(page_title="AnlamAtlası", layout="wide")
 st.title("AnlamAtlası")
 from anlamatlasi.similarity_ui import render_similarity
 from anlamatlasi.linguistic_ui import render_linguistic
-workspace=st.sidebar.radio("Çalışma alanı",["Veri Stüdyosu","Benzerlik Laboratuvarı","Türkçe Dil Laboratuvarı"])
+from anlamatlasi.advanced_ui import render_advanced
+workspace=st.sidebar.radio("Çalışma alanı",["Veri Stüdyosu","Benzerlik Laboratuvarı","Türkçe Dil Laboratuvarı","Gelişmiş Entegrasyon"])
+if workspace=="Gelişmiş Entegrasyon":
+    render_advanced(st.session_state.get("dataset_records",()))
+    st.stop()
 if workspace=="Türkçe Dil Laboratuvarı":
     render_linguistic()
     st.stop()
