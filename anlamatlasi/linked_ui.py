@@ -46,7 +46,7 @@ def chart_panel(records, scope, atlas_ids, defer_summary=False):
         st.session_state[generation]=st.session_state.get(generation,0)+1
     fig=go.Figure(go.Bar(x=[g[0] for g in groups],y=[g[1] for g in groups],customdata=[[i] for i in range(len(groups))]))
     fig.update_layout(clickmode="event+select",dragmode="select",xaxis_title=str(field or "Metin uzunluğu"),yaxis_title="Kayıt sayısı")
-    event=st.plotly_chart(fig,key="linked:"+rev+":"+str(st.session_state.get(generation,0)),on_select="rerun",selection_mode=("points","box","lasso"),use_container_width=True)
+    event=st.plotly_chart(fig,key="linked:"+rev+":"+str(st.session_state.get(generation,0)),on_select="rerun",selection_mode=("points","box","lasso"),width="stretch")
     chosen=chart_selection(event,groups)
     filtered=filter_records(records,selections=(chosen if chosen else None,))
     config=(field,kind,bins,rev)
@@ -60,7 +60,7 @@ def render_summary(filtered,atlas_ids,config):
     current=filter_records(filtered,selections=(atlas_ids if atlas_ids else None,))
     summary=distribution(current,field,kind,bins)
     fig=go.Figure(go.Bar(x=[g[0] for g in summary],y=[g[1] for g in summary])).update_layout(title="Seçili kayıt dağılımı")
-    st.plotly_chart(fig,key="summary:"+rev,use_container_width=True)
+    st.plotly_chart(fig,key="summary:"+rev,width="stretch")
     from .persistence import chart_html
     st.download_button("Dağılım grafiğini HTML indir",chart_html(fig),"distribution.html","text/html",key="export:summary:"+rev)
     st.metric("Bağlantılı kayıt",len(current))

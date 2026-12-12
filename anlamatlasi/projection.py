@@ -1,4 +1,4 @@
-"""Two-dimensional projections; never use coordinates as semantic scores."""
+"""PCA and UMAP projections; never use coordinates as semantic scores."""
 from dataclasses import dataclass
 import numpy as np
 from sklearn.decomposition import PCA
@@ -12,10 +12,13 @@ class ProjectionConfig:
     min_dist: float = 0.1
     metric: str = "cosine"
     seed: int = 42
+    dimensions: int = 2
 
     def __post_init__(self):
         if self.method not in ("PCA", "UMAP"):
             raise ValueError("Invalid method")
+        if not isinstance(self.dimensions, int) or self.dimensions not in (2, 3):
+            raise ValueError("Invalid projection dimensions")
         if not 2 <= self.neighbors <= 100 or not 0 <= self.min_dist <= 1:
             raise ValueError("Invalid UMAP parameters")
         if self.metric not in ("cosine", "euclidean", "manhattan"):
@@ -41,26 +44,26 @@ class Projection:
         self.coordinates = None
 
     def fit(self, vectors, row_ids):
-        a = matrix(vectors, 2)
+        c = self.config
+        a = matrix(vectors, c.dimensions)
         ids = tuple(row_ids)
         if len(ids) != len(a) or len(set(ids)) != len(ids):
             raise ValueError("Invalid row identity")
         if np.all(a == a[0]):
             raise ValueError("Identical vectors cannot define a meaningful projection")
-        c = self.config
         if c.method == "PCA":
-            reducer = PCA(n_components=2, random_state=c.seed)
+            reducer = PCA(n_components=c.dimensions, random_state=c.seed)
         else:
             if len(a) < 4:
                 raise ValueError("UMAP requires at least four rows")
             from umap import UMAP
-            reducer = UMAP(n_components=2, n_neighbors=min(c.neighbors, len(a)-1),
+            reducer = UMAP(n_components=c.dimensions, n_neighbors=min(c.neighbors, len(a)-1),
                            min_dist=c.min_dist, metric=c.metric, random_state=c.seed,
                            transform_seed=c.seed, n_jobs=1, init="random")
         start = time.perf_counter()
         coords = reducer.fit_transform(a)
         record(c.method,time.perf_counter()-start,len(a),status="ok")
-        if coords.shape != (len(a), 2) or not np.isfinite(coords).all():
+        if coords.shape != (len(a), c.dimensions) or not np.isfinite(coords).all():
             raise ValueError("Invalid projection output")
         self.reducer, self.row_ids, self.coordinates = reducer, ids, coords
         return coords.copy()
@@ -70,7 +73,7 @@ class Projection:
             raise RuntimeError("Projection is not fitted")
         a = matrix(vectors)
         coords = self.reducer.transform(a)
-        if coords.shape != (len(a), 2) or not np.isfinite(coords).all():
+        if coords.shape != (len(a), self.config.dimensions) or not np.isfinite(coords).all():
             raise ValueError("Invalid transformed coordinates")
         return coords
 
@@ -83,9 +86,9 @@ class Projection:
 
 def compare(vectors, row_ids, config):
     ids = tuple(row_ids)
-    pca = Projection(ProjectionConfig(method="PCA", seed=config.seed))
+    pca = Projection(ProjectionConfig(method="PCA", seed=config.seed, dimensions=config.dimensions))
     umap = Projection(ProjectionConfig(method="UMAP", neighbors=config.neighbors,
-        min_dist=config.min_dist, metric=config.metric, seed=config.seed))
+        min_dist=config.min_dist, metric=config.metric, seed=config.seed, dimensions=config.dimensions))
     pca.fit(vectors, ids)
     umap.fit(vectors, ids)
     return pca, umap

@@ -45,8 +45,10 @@ def csv_bytes(records):
         writer.writerow([safe(r["row_id"]),safe(r["text"]),*[safe(json.dumps(r["metadata"][k],ensure_ascii=False)) if k in r["metadata"] else "" for k in fields]])
     return out.getvalue().encode("utf-8-sig")
 
-def encode_session(records,selected,visual,projection):
+def encode_session(records,selected,visual,projection,source=None):
     data={"version":1,"records":records,"selected":list(selected),"visual":visual,"projection":projection}
+    if source:
+        data.update(version=2, source=source)
     raw=json_bytes(data)
     decode_session(raw)
     return raw
@@ -55,8 +57,18 @@ def decode_session(raw):
     if len(raw)>MAX_BYTES:
         raise ValueError("Session exceeds 20 MiB")
     data=json.loads(raw.decode("utf-8"),parse_constant=lambda x: (_ for _ in ()).throw(ValueError("Nonfinite JSON")))
-    if not isinstance(data,dict) or set(data)!={"version","records","selected","visual","projection"} or type(data["version"]) is not int or data["version"]!=1:
+    fields = {"version","records","selected","visual","projection"}
+    if not isinstance(data,dict) or type(data.get("version")) is not int or data["version"] not in (1, 2):
         raise ValueError("Unsupported session schema")
+    if data["version"] == 2:
+        fields.add("source")
+    if set(data) != fields:
+        raise ValueError("Unsupported session schema")
+    if data["version"] == 2:
+        source = data["source"]
+        if (not isinstance(source, dict) or not set(source) <= {"filename", "name", "url", "revision", "license"}
+                or any(not isinstance(value, str) or len(value) > 2048 for value in source.values())):
+            raise ValueError("Invalid dataset source")
     ids=validate_records(data["records"])
     selected=data["selected"]
     if not isinstance(selected,list) or any(not isinstance(i,str) or i not in ids for i in selected) or len(set(selected))!=len(selected):
