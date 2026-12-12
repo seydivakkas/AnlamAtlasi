@@ -1,5 +1,8 @@
 import unittest
 from graphlib import CycleError
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from anlamatlasi.__main__ import detect_model_status
 from anlamatlasi.config import Config
 from anlamatlasi.registry import load_features, load_tasks, manifest
 from anlamatlasi.orchestrator import Task, Orchestrator, State
@@ -58,3 +61,14 @@ class FoundationTests(unittest.TestCase):
         o.run({"a": lambda: None})
         with self.assertRaises(RuntimeError):
             o.run({})
+
+    def test_detect_model_status(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(detect_model_status(root), "WEIGHTS_NOT_FOUND")
+            model_dir = root / "models" / "Bilge-embedding-1B"
+            model_dir.mkdir(parents=True)
+            (model_dir / "config.json").write_text("{}", encoding="utf-8")
+            (model_dir / "modules.json").write_text("[]", encoding="utf-8")
+            (model_dir / "model.safetensors").write_bytes(b"weights")
+            self.assertEqual(detect_model_status(root), "LOCAL_READY")
