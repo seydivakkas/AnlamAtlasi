@@ -2,7 +2,7 @@
 import hashlib
 import json
 WORKSPACES=("Anlam Atlası","Veri Stüdyosu","Benzerlik Laboratuvarı","İzdüşüm Laboratuvarı","Türkçe Dil Laboratuvarı","Sistem ve Performans")
-DERIVED=("projection_result","projection_3d_result","semantic_result","cluster_result","density_result","outlier_result","quality:result","new_projection_point","atlas_selected_ids","atlas_selection_scope","restored_selection","restored_active_selection","sim:result","ling:result")
+DERIVED=("projection_result","projection_3d_result","semantic_result","cluster_result","density_result","outlier_result","quality:result","new_projection_point","atlas_selected_ids","atlas_selection_scope","restored_selection","restored_active_selection","sim:result","ling:result","mismatch_decisions")
 def revision(records):
     return hashlib.sha256(json.dumps(records,ensure_ascii=False,sort_keys=True,allow_nan=False).encode()).hexdigest()
 def set_records(state,records):

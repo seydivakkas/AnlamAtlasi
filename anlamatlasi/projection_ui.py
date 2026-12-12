@@ -338,11 +338,11 @@ def render_atlas_section(records, vectors, signature, identity, pca, umap, path,
         if is_3d:
             views = three_dimensional(vectors, umap, signature, identity)
             atlas_ids = render_atlas_3d(linked, views[0 if atlas_model == "PCA" else 1],
-                                        signature, cluster_key) if views else ()
+                                        signature, cluster_key, vectors=vectors) if views else ()
         else:
             atlas_ids = render_atlas(
                 atlas_records, active_projection, signature, cluster_key, grid, flagged,
-                [r["row_id"] for r in linked],
+                [r["row_id"] for r in linked], vectors=vectors,
             )
     with semantic:
         render_semantic(
