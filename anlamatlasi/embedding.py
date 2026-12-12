@@ -1,4 +1,5 @@
 """Local Bilge inference. No download or synthetic fallback."""
+import gc
 import hashlib
 import json
 import os
@@ -174,8 +175,37 @@ class Engine:
 
     def close(self):
         with self.lock:
+            was_cuda = self.device == "cuda"
             self.model = None
-            if self.device == "cuda":
-                import torch
-                torch.cuda.empty_cache()
             self.device = self.dtype = self.identity = None
+            if was_cuda:
+                import torch
+                gc.collect()
+                if torch.cuda.is_available():
+                    torch.cuda.synchronize()
+                    torch.cuda.empty_cache()
+
+
+_CACHE_LOCK = RLock()
+_CACHED_ENGINE: Engine | None = None
+
+
+def get_cached_engine(settings: Settings) -> Engine:
+    """Return a process-local Engine reused across queries for identical settings."""
+    global _CACHED_ENGINE
+    with _CACHE_LOCK:
+        if _CACHED_ENGINE is not None and _CACHED_ENGINE.settings == settings:
+            return _CACHED_ENGINE
+        if _CACHED_ENGINE is not None:
+            _CACHED_ENGINE.close()
+        _CACHED_ENGINE = Engine(settings)
+        return _CACHED_ENGINE
+
+
+def clear_cached_engine() -> None:
+    """Close and release any process-local cached Engine."""
+    global _CACHED_ENGINE
+    with _CACHE_LOCK:
+        if _CACHED_ENGINE is not None:
+            _CACHED_ENGINE.close()
+            _CACHED_ENGINE = None
