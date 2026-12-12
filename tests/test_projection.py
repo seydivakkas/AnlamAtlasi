@@ -52,6 +52,14 @@ class ProjectionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             Projection(ProjectionConfig("UMAP")).fit(self.x[:3],self.ids[:3])
 
+    def test_three_dimensional_comparison_and_transform(self):
+        pca, umap = compare(self.x, self.ids, ProjectionConfig("UMAP", neighbors=5, dimensions=3))
+        for model in (pca, umap):
+            self.assertEqual(model.coordinates.shape, (12, 3))
+            self.assertEqual(model.row_ids, self.ids)
+            self.assertEqual(model.transform(self.x[:1]).shape, (1, 3))
+            self.assertGreater(float(np.std(model.coordinates[:, 2])), 0)
+
     def test_invalid_config(self):
         with self.assertRaises(ValueError):
             ProjectionConfig(neighbors=1)

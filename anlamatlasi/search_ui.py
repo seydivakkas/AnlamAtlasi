@@ -15,26 +15,25 @@ def render_literal(records):
         st.write(f"{len(rows)} kayıt")
         st.dataframe(pd.DataFrame([{"Kimlik":r["row_id"],"Metin":r["text"]} for r in rows]),hide_index=True)
 
-def show_results(records, results):
+def show_results(records, results, *, compact=False):
     lookup = {r["row_id"]:r["text"] for r in records}
-    st.dataframe(pd.DataFrame([{"Kimlik":r["row_id"],"Metin":lookup[r["row_id"]],
-        "Kosinüs benzerliği":r["similarity"],"Kosinüs uzaklığı":r["distance"]} for r in results]),hide_index=True)
+    frame = pd.DataFrame([{"Kimlik":r["row_id"],"Metin":lookup[r["row_id"]],
+        "Kosinüs benzerliği":r["similarity"],"Kosinüs uzaklığı":r["distance"]} for r in results])
+    if compact:
+        frame = frame.reindex(columns=["Metin", "Kosinüs benzerliği"])
+    st.dataframe(frame, hide_index=True, width="stretch", height=180 if compact else "auto",
+                 column_config={"Kosinüs benzerliği": st.column_config.NumberColumn("Benzerlik", format="%.4f", width=78)})
     st.caption("Benzerlik doğruluk olasılığı değildir; uzaklık zıt anlamı garanti etmez.")
 
-def render_semantic(records, vectors, signature, settings, identity, selected, visible_ids=None):
-    st.subheader("Anlamsal arama ve komşular")
+def render_semantic(records, vectors, signature, settings, identity, selected, visible_ids=None, *, compact=False):
+    if not compact:
+        st.subheader("Anlamsal arama ve komşular")
     ids = [r["row_id"] for r in records]
     texts = [r["text"] for r in records]
     index = SearchIndex(vectors,ids)
-    k = int(st.number_input("Sonuç sayısı",min_value=1,max_value=max(1,len(ids)),value=min(10,len(ids))))
-    choices = {r["row_id"]:r["text"] for r in records}
-    default = ids.index(selected[0]) if selected and selected[0] in choices else 0
-    row = st.selectbox("Referans cümle",ids,index=default,format_func=lambda r: choices[r],key="neighbor:"+signature+":"+str(default))
-    direction = st.radio("Komşuluk",["En yakın","En uzak"],horizontal=True)
-    allowed = set(ids if visible_ids is None else visible_ids)
-    ranked = index.neighbors(row,len(ids),direction=="En uzak")
-    show_results(records,[r for r in ranked if r["row_id"] in allowed][:k])
     q = st.text_input("Türkçe anlamsal sorgu",key="semantic_query")
+    k = int(st.number_input("Sonuç sayısı",min_value=1,max_value=max(1,len(ids)),value=min(5 if compact else 10,len(ids))))
+    allowed = set(ids if visible_ids is None else visible_ids)
     cache_key = "document_index:"+signature+":"+identity
     result_key = "semantic_result"
     if st.button("Anlamsal ara",disabled=not q.strip()):
@@ -60,4 +59,13 @@ def render_semantic(records, vectors, signature, settings, identity, selected, v
             engine.close()
     result = st.session_state.get(result_key)
     if result and result[:4] == (signature,identity,q,k):
-        show_results(records,[r for r in result[4] if r["row_id"] in allowed][:k])
+        show_results(records,[r for r in result[4] if r["row_id"] in allowed][:k], compact=compact)
+
+    neighbors = st.expander("En Yakın ve En Uzak Komşular") if compact else st.container()
+    with neighbors:
+        choices = {r["row_id"]:r["text"] for r in records}
+        default = ids.index(selected[0]) if selected and selected[0] in choices else 0
+        row = st.selectbox("Referans cümle",ids,index=default,format_func=lambda r: choices[r],key="neighbor:"+signature+":"+str(default))
+        direction = st.radio("Komşuluk",["En yakın","En uzak"],horizontal=True)
+        ranked = index.neighbors(row,len(ids),direction=="En uzak")
+        show_results(records,[r for r in ranked if r["row_id"] in allowed][:k], compact=compact)

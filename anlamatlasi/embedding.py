@@ -140,7 +140,15 @@ class Engine:
                 torch.cuda.reset_peak_memory_stats()
             with torch.inference_mode():
                 result = self.model.encode(list(texts), prompt=prefix, batch_size=self.settings.batch_size,
-                                           normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False)
+                                           normalize_embeddings=False, convert_to_numpy=True, show_progress_bar=False)
+            # CUDA BF16 rounding can exceed the persisted float32 unit-norm tolerance.
+            result = np.asarray(result, dtype=np.float32)
+            if result.shape != (len(texts), 2048) or not np.isfinite(result).all():
+                raise EmbeddingError("VECTOR_INVALID")
+            norms = np.linalg.norm(result, axis=1, keepdims=True)
+            if not np.isfinite(norms).all() or np.any(norms == 0):
+                raise EmbeddingError("VECTOR_NORM_INVALID")
+            result = result / norms
             result = validate_vectors(result, len(texts))
             if self.device == "cuda":
                 torch.cuda.synchronize()

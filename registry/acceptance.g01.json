@@ -429,16 +429,16 @@
       "title": "CSV TXT JSON import",
       "control": "Dosya yükle",
       "backend": {
-        "path": "anlamatlasi/dataset.py",
-        "symbol": "parse_dataset"
+        "path": "anlamatlasi/dataset_import.py",
+        "symbol": "prepare_records"
       },
       "ui": {
-        "path": "app.py",
-        "symbol": "file_uploader"
+        "path": "anlamatlasi/dataset_import_ui.py",
+        "symbol": "render_import"
       },
       "test": {
-        "path": "tests/test_dataset.py",
-        "symbol": "test_csv"
+        "path": "tests/test_dataset_import.py",
+        "symbol": "test_all_formats"
       },
       "gates": {
         "G01": "UNVERIFIED",
@@ -451,7 +451,7 @@
         "G08": "DEFERRED",
         "G09": "UNVERIFIED"
       },
-      "note": "JSON duplicate/nonfinite kontrolü eksik"
+      "note": "Yerel hazırlama akışı CSV, TXT, JSON, JSONL ve Parquet okur."
     },
     {
       "id": "F16",
