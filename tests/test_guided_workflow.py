@@ -33,17 +33,14 @@ class GuidedWorkflowTests(unittest.TestCase):
         self.assertEqual(len(app.session_state["dataset_records"]), 24)
         self.assertFalse(app.exception)
 
-    def test_shared_model_settings_follow_workspace_and_path_changes_revoke_review(self):
+    def test_shared_model_settings_follow_workspace(self):
         app = AppTest.from_file(str(Path("app.py").resolve()), default_timeout=25).run()
         app.sidebar.radio(key="workspace").set_value("Türkçe Dil Laboratuvarı").run()
-        app.text_input(key="model-ui:path").set_value("bilge-yerel").run()
+        self.assertEqual([item.key for item in app.text_input if item.key == "model-ui:path"], [])
+        self.assertEqual([item.key for item in app.checkbox if item.key == "model-ui:reviewed"], [])
         app.selectbox(key="model-ui:device").select("cpu").run()
-        app.checkbox(key="model-ui:reviewed").check().run()
 
         app.sidebar.radio(key="workspace").set_value("Benzerlik Laboratuvarı").run()
-        self.assertEqual(app.text_input(key="model-ui:path").value, "bilge-yerel")
         self.assertEqual(app.selectbox(key="model-ui:device").value, "cpu")
-        self.assertTrue(app.checkbox(key="model-ui:reviewed").value)
-        app.text_input(key="model-ui:path").set_value("bilge-yeni").run()
-        self.assertFalse(app.checkbox(key="model-ui:reviewed").value)
+        self.assertTrue(app.session_state["shared:model:reviewed"])
         self.assertFalse(app.exception)
