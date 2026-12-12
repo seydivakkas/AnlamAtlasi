@@ -1,0 +1,11 @@
+cozum_kodu,kategori,baslik,metin
+CZ-01,Ödeme,Çift Çekim ve Mükerrer Tahsilat İadesi,"Kredi kartınızdan veya banka kartınızdan aynı sipariş için iki kez çekim (mükerrer tahsilat) yapıldıysa ikinci provizyon tutarı 1-3 iş günü içinde otomatik olarak kartınıza iade edilir."
+CZ-02,Ödeme,Ödeme Reddedildi ve Karttan Çekim Yapılamadı,"Sipariş sırasında kartınızdan hiç çekim yapılamadıysa ve ödeme reddedildi uyarısı aldıysanız kartınızın internet alışverişi yetkisini, 3D Secure durumunu ve kullanılabilir limitini kontrol edin."
+CZ-03,Ödeme,Kayıtlı Kredi Kartını Silme ve Kart İptali,"Hesabınızda kayıtlı olan kredi veya banka kartlarını Ödeme Yöntemlerim ekranından kalıcı olarak silebilir ve otomatik yenileme talimatını kaldırabilirsiniz."
+CZ-04,Teslimat,Kargo Aktarma Merkezinde Bekliyor ve Gecikme,"Paketiniz aktarma veya transfer merkezinde 48 saatten uzun süredir hareketsiz görünüyorsa kargo takip numarası ile taşıyıcı firma nezdinde gecikme incelemesi başlatılır."
+CZ-05,Teslimat,Kargoya Verilmeden Sipariş İptali,"Henüz kargoya teslim edilmemiş siparişlerinizi Siparişlerim sayfasındaki Siparişi İptal Et adımından anında iptal ederek tam ücret iadesi alabilirsiniz."
+CZ-06,Teslimat,Teslim Alınan Ürünü İade Kodu ile Gönderme,"Teslim aldığınız ürünü 14 gün içinde ücretsiz iade kargo kodu oluşturarak anlaşmalı kargo şubelerinden depomuza geri gönderebilirsiniz."
+CZ-07,Hesap,SMS Doğrulama Kodu Gelmiyor ve Giriş Sorunu,"Giriş sırasında iki aşamalı SMS doğrulama kodu telefonunuza ulaşmıyorsa operatör mesaj engelleme ayarlarını kontrol edin ve 60 saniye sonra Yeni Kod Gönder seçeneğini kullanın."
+CZ-08,Hesap,Kayıtlı Cep Telefonu Numarasını Değiştirme,"Hesabınıza bağlı cep telefonu numaranızı Güvenlik Ayarları menüsünden e-posta ve kimlik doğrulaması yaparak yeni hattınızla güncelleyebilirsiniz."
+CZ-09,Hesap,Hesabı Kalıcı Olarak Kapatma ve Veri Silme,"Kullanıcı hesabınızı kalıcı olarak kapatmak ve kişisel verilerinizin silinmesini talep etmek için Gizlilik Merkezi üzerinden hesap kapatma başvurusu oluşturabilirsiniz."
+CZ-10,Fatura,Kurumsal E-Arşiv ve E-Fatura PDF İndirme,"Siparişinize ait resmi e-arşiv veya e-fatura PDF belgesini Fatura Detayları sayfasından indirebilir, vergi numarası düzeltme talebi iletebilirsiniz."
