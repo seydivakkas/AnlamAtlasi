@@ -9,18 +9,30 @@ AnlamAtlası, Türkçe metinleri **TÜBİTAK BİLGEM Bilge-embedding-1B** ile ye
 
 Uygulama Streamlit ile çalışır. Model ağırlıkları ve bağımlılıklar hazır olduğunda dosya işleme, model çıkarımı ve görselleştirme çevrimdışı yapılır. Model ağırlıkları bu depoya dahil değildir. Modelin kökeni, görev yönergeleri ve erişim koşulları için [TÜBİTAK BİLGEM’in resmî model kartına](https://huggingface.co/BILGEM-AI/Bilge-embedding-1B) bakın.
 
-[Kurulum](#kurulum) · [İlk analiz](#ilk-analiz) · [Operasyonel analiz akışları](#operasyonel-analiz-ve-arama-mühendisliği-akışları) · [Ekran görüntüleri](#ekran-görüntüleri) · [Bilge entegrasyonu](#bilge-entegrasyonu) · [Doğrulama](#doğrulama) · [Lisans](#lisans)
+[Proje amacı ve yerli özgünlük](#proje-amacı-kapsamı-ve-yerli-özgünlük) · [Kurulum](#kurulum) · [İlk analiz](#ilk-analiz) · [Operasyonel analiz akışları](#operasyonel-analiz-ve-arama-mühendisliği-akışları) · [Ekran görüntüleri](#ekran-görüntüleri) · [Bilge entegrasyonu](#bilge-entegrasyonu) · [Doğrulama](#doğrulama) · [Lisans](#lisans)
 
 ![AnlamAtlası’nda gerçek Bilge vektörleriyle oluşturulan 3B UMAP haritası](docs/screenshots/08-atlas-3b.png)
 
-## Kullanım amacı ve kapsam
+## Proje amacı, kapsamı ve yerli özgünlük
 
-- **Veriyi keşfetme.** Türkçe haber, yorum veya araştırma metinlerini yükleyin. Metadata ile filtreleyin ve örnek cümlelerin yakın komşularını inceleyin.
+AnlamAtlası, Türkçe metin verilerini harici bulut servislerine göndermeden kendi bilgisayarınızda derinlemesine analiz edebilmeniz için geliştirilmiş **%100 yerel, çevrimdışı ve Türkçe odaklı** bir anlamsal embedding araştırma ve operasyon platformudur. Proje, yalnızca vektör üreten basit bir arayüz maketi değil; akademik araştırmacılar, müşteri destek yöneticileri ve arama mühendisleri için veri hazırlamadan 2B/3B anlamsal haritalamaya, dönemlik sorun takibinden bilgi bankası boşluk analizine ve prosedür belgesi erişimine kadar uçtan uca çalışan bir masaüstü analiz iş istasyonudur.
+
+### Türkiye’nin yerli yapay zekâ ekosistemi ve özgün yönler
+
+- **Yerli embedding modeli (TÜBİTAK BİLGEM `Bilge-embedding-1B`):** Sistemin anlamsal çekirdeğinde, Türkiye’de **TÜBİTAK BİLGEM Yapay Zekâ Enstitüsü** tarafından Türkçe doğal dil işleme ihtiyaçları gözetilerek geliştirilen 2048 boyutlu **Bilge-embedding-1B** modeli yer alır. Uygulama, modelin görev bazlı yönergelerini (`sts`, `query`, `document`, `classification`, `clustering`) ve safetensors/SHA-256 parmak izi doğrulamasını doğrudan yerel katmanda uygular.
+- **Türkçe’nin yapısal özelliklerine özel mühendislik:** Eklemeli (sondan eklemeli) dil yapısı ile `İ/i`, `I/ı`, `ç, ğ, ö, ş, ü` karakter hassasiyetine özel Türkçe katlama (`turkish_fold`), Türkçe etkisiz kelime (stop-word) filtreli TF-IDF küme etiketleme, 13 kategorilik Türkçe dil davranış deneyleri ve Türkçe karakter düşürmeli CheckList arama testleri (`Değişmezlik` ve `Yönlü Değişim`) yerleşik olarak sunulur.
+- **Tam çevrimdışı mimari ve veri egemenliği (KVKK uyumlu yaklaşım):** `Config.offline = True` kuralı kod düzeyinde zorunludur. Ücretli yabancı API, harici LLM servisi, bulut telemetrisi veya dış CDN bağımlılığı bulunmaz. Müşteri destek talepleri, kurum içi prosedür PDF’leri, yardım merkezi makaleleri ve hassas Türkçe metinler hiçbir zaman yerel bilgisayar dışına çıkmaz.
+- **Bilimsel şeffaflık ve sahte çıktı yasağı:** AnlamAtlası hiçbir ekranda sentetik/uydurma vektör veya tahmini performans metriği göstermez. 2B/3B izdüşüm haritalarındaki görsel mesafelerin anlamsal benzerlik skoru yerine geçmediği açıkça belirtilir; tüm benzerlik, arama ve kümeleme hesapları orijinal 2048 boyutlu L2-normalize vektörler üzerinde yapılır.
+- **Kayıtlı ve denetlenebilir kapsam:** Uygulama, `registry/features.json` altında SHA-256 bütünlük korumalı **46 çekirdek özellik** (`F01–F46`), **414 kabul noktası** (`9` zorunlu kapı), **6 temel analiz çalışma alanı** ve **4 operasyonel iş akışı sayfasıyla** (toplam 10 sayfa) kurumsal düzeyde izlenebilir biçimde geliştirilmiştir.
+
+### Kapsam özeti
+
+- **Veriyi keşfetme.** Türkçe haber, destek talebi, yorum veya araştırma metinlerini (`CSV`, `TXT`, `JSON`, `JSONL`, `Parquet`) yükleyin; metadata ile filtreleyin ve örnek cümlelerin yakın komşularını inceleyin.
 - **Anlamsal benzerlik ve arama.** Cümle çiftlerini, bir metin grubunu veya bir sorguya en yakın belgeleri orijinal 2048 boyutlu vektörler üzerinden karşılaştırın.
-- **İzdüşüm ve kümeleme.** PCA ve UMAP ile yerleşimleri karşılaştırın. 2B Atlas üzerinde yoğunluk konturlarını, kümeleme sonuçlarını ve aykırı kayıtları inceleyin. 3B görünümde haritayı döndürüp yakınlaştırın.
-- **Türkçe dil deneyleri.** Eş anlam, olumsuzluk, sayısal hassasiyet ve morfoloji dahil 13 deney grubunda modelin aday cümleleri nasıl sıraladığını inceleyin.
-- **Operasyonel destek ve arama mühendisliği akışları.** İki dönemlik yükselen konu analizi, bilgi bankası kapsama boşluğu tespiti, CheckList tarzı Türkçe arama davranışı testleri ve uzun belgelerde bölüm başlığı korumalı paragraf arama (`Hit@3` ölçümüyle).
-- **Tekrar üretilebilir analiz.** Seçili kayıtları dışa aktarın, oturumu JSON olarak kaydedin ve aynı örnekleme ayarlarıyla tekrar çalışın.
+- **İzdüşüm, kümeleme ve dinamik dashboard.** PCA ve UMAP ile yerleşimleri 2B/3B olarak karşılaştırın; yoğunluk konturlarını, TF-IDF etiketli kümeleri, LOF aykırı kayıtlarını, bağlantılı grafikleri ve WebGPU/WBOIT çizimini deneyimleyin.
+- **Türkçe dil deneyleri.** Eş anlam, olumsuzluk, sayısal hassasiyet ve morfoloji dahil 13 deney grubunda Bilge’nin aday cümleleri nasıl sıraladığını gözlemleyin.
+- **Operasyonel destek ve arama mühendisliği akışları.** İki dönemlik yükselen konu analizi (`Δpp`), bilgi bankası kapsama boşluğu tespiti ve editör kararları, CheckList tarzı Türkçe arama davranışı testleri ve uzun `PDF/TXT/MD` belgelerde bölüm başlığı korumalı kaynak paragraf arama (`Hit@3` değerlendirmesiyle).
+- **Tekrar üretilebilir analiz.** Seçili kayıtları, editör kararlarını veya oturum durumunu JSON/CSV/HTML olarak dışa aktarın ve aynı ayarlarla tekrar çalışın.
 
 Haritadaki mesafe indirgenmiş koordinatlardaki geometrik uzaklıktır. Anlamsal benzerlik için orijinal vektörlerden hesaplanan kosinüs skorunu kullanın. Kümeleme ve dil deneyleri araştırma amaçlı gözlem sağlar. Model görsel, ses ve video için embedding üretmez. Bu dosyaları Sistem ve Performans alanında yerel olarak önizleyebilirsiniz.
 
@@ -81,6 +93,8 @@ flowchart LR
   4. Tablodan bir konuya tıklayın; sağdaki **Konu İnceleme Paneli** her iki döneme ait temsilî destek kayıtlarını tam metin olarak açar.
   5. Panelin üstündeki **Bilgi Bankası Eksik Analizinde İncele →** düğmesiyle seçili yükselen konunun kayıtlarını tek tıkla 2. aşamaya aktarın.
 
+![Yükselen Konular — Birleşik iki dönem kümelemesi, Δpp pay değişimi ve yan inceleme paneli](docs/screenshots/09-yukselen-konular.png)
+
 ### 2. Bilgi Bankası Eksik Analizi (`◫ Bilgi Bankası Eksik Analizi`)
 
 **Hangi soruyu yanıtlar?** *"Müşterilerin sık sorduğu ama mevcut yardım makalelerimizin zayıf karşıladığı konular hangileri?"*
@@ -91,6 +105,8 @@ flowchart LR
   2. **Örnek KB yükle (7)** ile [examples/yardim-makaleleri.csv](examples/yardim-makaleleri.csv) makalelerini açın veya **KB dosyası seç** ile kendi yardım merkezi makalelerinizi (`CSV`, `TXT`, `JSON`) yükleyin.
   3. **Eksik analizini çalıştır** düğmesine basın. Vektörler oturumda önbelleklendiği için **Kapsama benzerlik eşiği** kaydırıcısını hareket ettirdiğinizde tablo beklemeden anlık güncellenir.
   4. Sağdaki **Editör Karar ve İnceleme Paneli**'nde konu geneli veya tekil bir talep için en yakın mevcut makaleyi okuyup **`Yeni makale gerekli`** ya da **`Mevcut makaleyi güncelle`** kararını notunuzla birlikte kaydedin; tüm kararları **CSV** veya **JSON** olarak dışa aktarın.
+
+![Bilgi Bankası Eksik Analizi — Yükselen konudan aktarım, kapsama boşluğu tablosu ve editör karar paneli](docs/screenshots/10-bilgi-bankasi-eksik.png)
 
 ### 3. Türkçe İfade Değişimi ve Arama Davranışı Testi (`⇄ Arama Davranışı Testi`)
 
@@ -104,6 +120,8 @@ flowchart LR
   2. **Baz sorgu** ve **Hedef doğru çözüm** seçimini yapın; sol panele değişmezlik varyasyonlarını (`+ Türkçe karaktersiz ekle` kısayoluyla tek tıkla ASCII sürüm üretebilirsiniz), sağ panele yönlü değişim varyasyonlarını girin.
   3. **Arama davranışını test et** düğmesine bastığınızda **Sıralama ve Skor Fark (Diff) Tablosu** her varyasyon için `GEÇTİ / UYARI / BAŞARISIZ` sonucunu, `#baz → #yeni` sıra farkını ve `Δskor` değerini gösterir. Satıra tıklayarak sağdaki **Yan Yana Top-5 Sıralama** panelinde baz sorgu ile varyasyonun ilk 5 sonucunu karşılaştırın.
 
+![Arama Davranışı Testi — Değişmezlik ve Yönlü Değişim diff tablosu ile yan yana Top-5 sıralama](docs/screenshots/11-arama-davranisi.png)
+
 ### 4. Uzun Belgede Kaynak Paragraf Bulma (`§ Belge Paragraf Arama`)
 
 **Hangi soruyu yanıtlar?** *"Uzun prosedür veya kullanım kılavuzlarında aradığım kural tam olarak hangi bölümün hangi paragrafında geçiyor ve çevresinde ne yazıyor?"*
@@ -115,9 +133,11 @@ flowchart LR
   2. Doğal dille sorunuzu yazıp **Kaynak paragraf ara** düğmesine tıklayın. Her sonuç kartında **sıra/skor**, **belge adı**, **bölüm başlığı**, sorgu terimleri **vurgulanmış eşleşen paragraf** ve açılır/kapanır **Çevresindeki metin (önceki / sonraki paragraf)** yer alır.
   3. Sağdaki **Hit@3 Değerlendirme Kancası** panelinden hazır 5 soruyla (veya kendi eklediğiniz `Sorgu → Beklenen Bölüm` çiftleriyle) **Hit@3 değerlendirmesini çalıştır** düğmesine basarak erişim başarısını ölçün.
 
+![Belge Paragraf Arama — Bölüm başlığı korumalı vurgulu paragraf sonuçları ve Hit@3 değerlendirme paneli](docs/screenshots/12-belge-paragraf-arama.png)
+
 ## Ekran görüntüleri
 
-Görüntüler uygulamanın çalışan sürümünden alınmıştır. Veri ekranlarında 24 kayıtlık örnek, vektör tabanlı ekranlarda gerçek Bilge çıktısı kullanılmıştır. Sistem ekranı çekim sırasında ölçülen değerleri gösterir. Çekimler önceki sürüme ait olduğu için güncel dış veri içe aktarma paneli görüntülerde yer almaz.
+Görüntüler uygulamanın çalışan sürümünden, yerel **Bilge-embedding-1B** modeliyle alınmıştır. Temel laboratuvar ekranları (`01–08`) aşağıda, yeni eklenen dört operasyonel akışın canlı ekran görüntüleri (`09–12`) ise yukarıdaki ilgili alt başlıklarda ([Yükselen Konular](#1-yükselen-konular-ve-dönem-karşılaştırması--yükselen-konular), [Bilgi Bankası Eksik Analizi](#2-bilgi-bankası-eksik-analizi--bilgi-bankası-eksik-analizi), [Arama Davranışı Testi](#3-türkçe-i̇fade-değişimi-ve-arama-davranışı-testi--arama-davranışı-testi), [Belge Paragraf Arama](#4-uzun-belgede-kaynak-paragraf-bulma--belge-paragraf-arama)) yer alır. Sistem ekranı çekim sırasında ölçülen gerçek değerleri gösterir.
 
 ### Anlam Atlası
 

@@ -52,11 +52,18 @@ def _format_rank_diff(base_r: int, new_r: int, delta: int) -> str:
 
 def _apply_scenario_to_state(scenario_id: str, catalog: list[dict]) -> None:
     sc = next((s for s in PRESET_SCENARIOS if s.id == scenario_id), PRESET_SCENARIOS[0])
+    inv_txt = "\n".join(sc.invariance_queries)
+    dir_txt = "\n".join(sc.directional_queries)
+    st.session_state["sbehav:saved_scenario"] = sc.id
+    st.session_state["sbehav:saved_base"] = sc.base_query
+    st.session_state["sbehav:saved_inv"] = inv_txt
+    st.session_state["sbehav:saved_dir"] = dir_txt
     st.session_state["sbehav:base-query"] = sc.base_query
-    st.session_state["sbehav:inv-input"] = "\n".join(sc.invariance_queries)
-    st.session_state["sbehav:dir-input"] = "\n".join(sc.directional_queries)
+    st.session_state["sbehav:inv-input"] = inv_txt
+    st.session_state["sbehav:dir-input"] = dir_txt
     for idx, doc in enumerate(catalog):
         if doc.get("metadata", {}).get("cozum_kodu") == sc.target_code:
+            st.session_state["sbehav:saved_target"] = idx
             st.session_state["sbehav:target-idx"] = idx
             break
 
@@ -71,8 +78,17 @@ def render_search_behavior(records: list[dict]) -> None:
     if records:
         source_options.append(f"Etkin Veri Kümesi ({len(records)} kayıt)")
 
-    if "sbehav:base-query" not in st.session_state:
+    if "sbehav:saved_base" not in st.session_state:
         _apply_scenario_to_state(PRESET_SCENARIOS[0].id, builtin_docs)
+    for w_key, s_key in (
+        ("sbehav:base-query", "sbehav:saved_base"),
+        ("sbehav:inv-input", "sbehav:saved_inv"),
+        ("sbehav:dir-input", "sbehav:saved_dir"),
+        ("sbehav:target-idx", "sbehav:saved_target"),
+        ("sbehav:scenario", "sbehav:saved_scenario"),
+    ):
+        if w_key not in st.session_state or st.session_state[w_key] == "":
+            st.session_state[w_key] = st.session_state[s_key]
 
     with st.container(border=True):
         top1, top2, top3 = st.columns([1.25, 1.55, 1.4], gap="small")
