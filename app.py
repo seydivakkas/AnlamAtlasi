@@ -11,7 +11,7 @@ from anlamatlasi.theme import (
     render_sidebar_status,
     render_workspace_header,
 )
-from anlamatlasi.workspace import WORKSPACES, set_records
+from anlamatlasi.workspace import ALL_WORKSPACES, WORKSPACES, set_records
 from anlamatlasi.workspace_actions import render_workspace_actions
 
 st.set_page_config(
@@ -24,7 +24,7 @@ apply_theme()
 render_application_bar()
 workspace = st.sidebar.radio(
     "Çalışma alanı",
-    WORKSPACES,
+    ALL_WORKSPACES,
     index=1,
     key="workspace",
     label_visibility="collapsed",
@@ -58,6 +58,22 @@ WORKSPACE_META = {
         "Sistem ve Performans",
         "Gerçek zamanlı CPU, RAM, GPU/VRAM telemetrisi, işlem süreleri, yerel medya ve stdio MCP bağlantısı.",
     ),
+    "Yükselen Konular": (
+        "Yükselen Konular",
+        "İki dönemin birleşik konu kümelemesi, toplam talepler içindeki pay (%) ve yüzde puan (pp) değişimi analizi.",
+    ),
+    "Bilgi Bankası Eksik Analizi": (
+        "Bilgi Bankası Eksik Analizi",
+        "Destek talepleri ile yardım makaleleri arasındaki kapsama boşlukları ve editör aksiyon kararları.",
+    ),
+    "Arama Davranışı Testi": (
+        "Arama Davranışı Testi",
+        "Türkçe yazım/ifade değişmezliği (invariance) ve yönlü anlam değişimi (directional) arama sıralama testleri.",
+    ),
+    "Belge Paragraf Arama": (
+        "Belge Paragraf Arama",
+        "Bölüm başlığı korumalı paragraf parçalama, bağlamsal kaynak paragraf bulma ve Hit@3 değerlendirmesi.",
+    ),
 }
 
 title, subtitle = WORKSPACE_META[workspace]
@@ -68,6 +84,30 @@ with st.container(key="workspace-header"):
         render_workspace_header(title, subtitle, len(records), extra_badges)
     with action_col:
         render_workspace_actions(workspace, records)
+
+if workspace == "Yükselen Konular":
+    from anlamatlasi.emerging_topics_ui import render_emerging_topics
+
+    render_emerging_topics(records)
+    st.stop()
+
+if workspace == "Bilgi Bankası Eksik Analizi":
+    from anlamatlasi.kb_gap_ui import render_kb_gap
+
+    render_kb_gap(records)
+    st.stop()
+
+if workspace == "Arama Davranışı Testi":
+    from anlamatlasi.search_behavior_ui import render_search_behavior
+
+    render_search_behavior(records)
+    st.stop()
+
+if workspace == "Belge Paragraf Arama":
+    from anlamatlasi.doc_passage_ui import render_doc_passage
+
+    render_doc_passage()
+    st.stop()
 
 if workspace == "Sistem ve Performans":
     from anlamatlasi.advanced_ui import render_advanced

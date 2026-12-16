@@ -5,7 +5,7 @@ from pathlib import Path
 import psutil
 import streamlit as st
 
-_NAV_ICONS = ("◇", "▤", "⌕", "⠿", "Aa", "▱")
+_NAV_ICONS = ("◇", "▤", "⌕", "⠿", "Aa", "▱", "↗", "◫", "⇄", "§")
 
 
 def apply_theme() -> None:
@@ -56,9 +56,9 @@ def render_workspace_header(title: str, subtitle: str, record_count: int, extra_
         f'<span class="aa-badge {cls}">{escape(label)}</span>'
         for label, cls in badges
     )
-    from .workspace import WORKSPACES
+    from .workspace import ALL_WORKSPACES
 
-    icon = _NAV_ICONS[WORKSPACES.index(title)]
+    icon = _NAV_ICONS[ALL_WORKSPACES.index(title)]
     st.markdown(
         f'<div class="aa-header">'
         f'<div class="aa-heading"><span class="aa-heading-icon" aria-hidden="true">{icon}</span>'

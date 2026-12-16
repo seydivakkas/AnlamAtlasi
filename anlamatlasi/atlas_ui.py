@@ -8,7 +8,139 @@ from .search import turkish_fold
 _CATEGORY_COLORS = ("#6b32ef", "#0e79ea", "#11a855", "#e9a900", "#e75771", "#00aaa9", "#bf65e9")
 
 
-def render_atlas_3d(records, projection, signature, preferred_category):
+def render_mismatch_panel(records, projection, vectors, selected_ids_list, scope_key):
+    """Side-by-side projection vs 2048-D top-5 comparison, decision logging, and privacy-safe export."""
+    if vectors is None or not selected_ids_list:
+        return
+    from .mismatch import (
+        DECISIONS,
+        compare_neighborhoods,
+        export_decisions_csv,
+        export_decisions_json,
+        normalize_decision,
+    )
+
+    lookup = {r["row_id"]: r["text"] for r in records}
+    valid_selected = [rid for rid in selected_ids_list if rid in projection.row_ids]
+    if not valid_selected:
+        return
+    with st.container(border=True):
+        st.subheader("Yanlış Eşleşme İncelemesi (Harita vs. 2048B Uzay)")
+        active_id = (
+            valid_selected[0]
+            if len(valid_selected) == 1
+            else st.selectbox(
+                "İncelenecek seçili kayıt",
+                valid_selected,
+                format_func=lambda rid: f"{rid} — {lookup.get(rid, '')[:80]}",
+                key=f"mismatch:source:{scope_key}",
+            )
+        )
+        comp = compare_neighborhoods(records, projection, vectors, active_id, k=5)
+        st.caption(
+            f"Referans: `{active_id}` — Örtüşme: **{comp['overlap_count']}/{comp['k']}** "
+            f"({comp['overlap_rate']:.0%}) · Harita-özel: {len(comp['only_in_projection'])} · 2048B-özel: {len(comp['only_in_embedding'])}"
+        )
+        col_proj, col_emb = st.columns(2, gap="small")
+        with col_proj:
+            st.markdown("**Haritada (Projeksiyon) En Yakın 5 Kayıt**")
+            st.dataframe(
+                pd.DataFrame(
+                    [
+                        {
+                            "Kimlik": row["row_id"],
+                            "Uzaklık": round(row["projection_distance"], 4),
+                            "Durum": "Ortak" if row["in_both"] else "Yalnız haritada",
+                            "Metin": row["text"],
+                        }
+                        for row in comp["projection_neighbors"]
+                    ]
+                ),
+                hide_index=True,
+                width="stretch",
+            )
+        with col_emb:
+            st.markdown("**Orijinal 2048B Uzayda En Yakın 5 Kayıt**")
+            st.dataframe(
+                pd.DataFrame(
+                    [
+                        {
+                            "Kimlik": row["row_id"],
+                            "Kosinüs": round(row["similarity"], 4),
+                            "Durum": "Ortak" if row["in_both"] else "Yalnız 2048B",
+                            "Metin": row["text"],
+                        }
+                        for row in comp["embedding_neighbors"]
+                    ]
+                ),
+                hide_index=True,
+                width="stretch",
+            )
+
+        candidate_ids = list(
+            dict.fromkeys(
+                [r["row_id"] for r in comp["projection_neighbors"]]
+                + [r["row_id"] for r in comp["embedding_neighbors"]]
+            )
+        )
+        if candidate_ids:
+            c1, c2, c3, c4 = st.columns([1.8, 1.1, 1.8, 0.9], vertical_alignment="bottom")
+            target_id = c1.selectbox(
+                "Aday eşleşme",
+                candidate_ids,
+                format_func=lambda rid: f"{rid} — {lookup.get(rid, '')[:60]}",
+                key=f"mismatch:target:{scope_key}:{active_id}",
+            )
+            decision = c2.selectbox(
+                "Uzman kararı",
+                list(DECISIONS),
+                key=f"mismatch:decision:{scope_key}:{active_id}",
+            )
+            rationale = c3.text_input(
+                "Kısa gerekçe",
+                placeholder="Örn. olumsuzluk nedeniyle farklı işlem gerekir…",
+                key=f"mismatch:rationale:{scope_key}:{active_id}",
+            )
+            if c4.button("Kararı kaydet", type="primary", key=f"mismatch:save:{scope_key}:{active_id}", width="stretch"):
+                entry = normalize_decision(active_id, target_id, decision, rationale)
+                saved = list(st.session_state.get("mismatch_decisions", []))
+                saved = [d for d in saved if not (d["kayit_id"] == active_id and d["hedef_id"] == target_id)]
+                saved.append(entry)
+                st.session_state["mismatch_decisions"] = saved
+                st.success(f"Karar kaydedildi: {decision}")
+
+        saved_decisions = st.session_state.get("mismatch_decisions", [])
+        if saved_decisions:
+            st.markdown(f"**Kaydedilen Kararlar ({len(saved_decisions)})**")
+            st.dataframe(pd.DataFrame(saved_decisions), hide_index=True, width="stretch")
+            omit_text = st.checkbox(
+                "Metinleri hariç tut (yalnızca kayit_id, karar, gerekce dışa aktar — veri gizliliği)",
+                value=True,
+                key=f"mismatch:privacy:{scope_key}",
+            )
+            d1, d2, d3 = st.columns([1.2, 1.2, 1.0])
+            d1.download_button(
+                "Kararları JSON indir",
+                export_decisions_json(saved_decisions, records=records, include_text=not omit_text),
+                "anlamatlasi-kararlar.json",
+                "application/json",
+                key=f"mismatch:export-json:{scope_key}",
+                width="stretch",
+            )
+            d2.download_button(
+                "Kararları CSV indir",
+                export_decisions_csv(saved_decisions, records=records, include_text=not omit_text),
+                "anlamatlasi-kararlar.csv",
+                "text/csv",
+                key=f"mismatch:export-csv:{scope_key}",
+                width="stretch",
+            )
+            if d3.button("Kararları temizle", key=f"mismatch:clear:{scope_key}", width="stretch"):
+                st.session_state["mismatch_decisions"] = []
+                st.rerun()
+
+
+def render_atlas_3d(records, projection, signature, preferred_category, vectors=None):
     from .persistence_ui import render_exports
 
     canvas, controls = st.columns([2.6, 1], gap="small")
@@ -37,11 +169,13 @@ def render_atlas_3d(records, projection, signature, preferred_category):
         st.plotly_chart(fig, key=key, width="stretch")
     with controls:
         render_exports(records, selected, fig)
+    if selected and vectors is not None:
+        render_mismatch_panel(records, projection, vectors, selected, key)
     st.session_state["atlas_selected_ids"] = tuple(selected)
     return tuple(selected)
 
 
-def render_atlas(records, projection, revision, preferred_category=None, density=None, outlier_ids=(), visible_ids=None):
+def render_atlas(records, projection, revision, preferred_category=None, density=None, outlier_ids=(), visible_ids=None, vectors=None):
     from .visualization import cluster_label_trace, style_points
     from .visualization_ui import render_visual_controls
 
@@ -185,4 +319,6 @@ def render_atlas(records, projection, revision, preferred_category=None, density
                 hide_index=True,
                 width="stretch",
             )
+    if ids and vectors is not None:
+        render_mismatch_panel(records, projection, vectors, ids, scope)
     return ids

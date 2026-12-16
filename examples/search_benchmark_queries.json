@@ -1,0 +1,132 @@
+{
+  "description": "AnlamAtlası başlangıç Türkçe arama değerlendirme seti (examples/turkce-kategoriler.csv + destek/hata kodu/olumsuzluk vakaları).",
+  "extra_documents": [
+    {
+      "doc_id": "sup-0001",
+      "category": "Destek",
+      "text": "ERR-502 ağ geçidi hatası: Ters vekil zaman aşımına uğradığında servis bağlantısı yeniden başlatılmalıdır."
+    },
+    {
+      "doc_id": "sup-0002",
+      "category": "Destek",
+      "text": "VPN-408 bağlantı zaman aşımı: Kurumsal sertifika süresi dolduğunda istemci profili yenilenmelidir."
+    },
+    {
+      "doc_id": "sup-0003",
+      "category": "Destek",
+      "text": "SMTP-550 e-posta reddedildi: Gönderici alan adı SPF kaydı eksik olduğu için ileti teslim edilmedi."
+    },
+    {
+      "doc_id": "sup-0004",
+      "category": "Destek",
+      "text": "Bilgisayar çalışıyor ve işletim sistemi normal biçimde açılıyor; rutin donanım testi başarılı."
+    },
+    {
+      "doc_id": "sup-0005",
+      "category": "Destek",
+      "text": "Bilgisayar çalışmıyor, güç düğmesine basıldığında ekran açılmıyor ve fan dönmüyor; güç kaynağı arızası kontrol edilmeli."
+    },
+    {
+      "doc_id": "sup-0006",
+      "category": "Destek",
+      "text": "Yazıcı çalışıyor ve ağ üzerinden gelen belgeleri sorunsuz basıyor."
+    },
+    {
+      "doc_id": "sup-0007",
+      "category": "Destek",
+      "text": "Yazıcı çalışmıyor, kuyrukta bekleyen belgeler basılmıyor; yazdırma biriktiricisi servisi yeniden başlatılmalı."
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "q-01",
+      "query": "çevrimiçi ders saatleri ve uzaktan eğitim",
+      "relevant_ids": ["doc-0001", "doc-0002"],
+      "slices": ["genel"]
+    },
+    {
+      "query_id": "q-02",
+      "query": "türkçe metinlerden anlamsal vektör çıkarımı",
+      "relevant_ids": ["doc-0005", "doc-0006"],
+      "slices": ["genel"]
+    },
+    {
+      "query_id": "q-03",
+      "query": "kalp sağlığı için düzenli spor ve beslenme",
+      "relevant_ids": ["doc-0009", "doc-0011"],
+      "slices": ["genel"]
+    },
+    {
+      "query_id": "q-04",
+      "query": "merkez bankası faiz oranı ve enflasyon",
+      "relevant_ids": ["doc-0013", "doc-0014"],
+      "slices": ["genel"]
+    },
+    {
+      "query_id": "q-05",
+      "query": "internet olmadan yerelde çalışan yazılım",
+      "relevant_ids": ["doc-0019"],
+      "slices": ["genel"]
+    },
+    {
+      "query_id": "q-06",
+      "query": "kırsal alanlara uydu ile internet erişimi",
+      "relevant_ids": ["doc-0018"],
+      "slices": ["genel"]
+    },
+    {
+      "query_id": "q-07",
+      "query": "ERR-502 hatası alıyorum servis yanıt vermiyor",
+      "relevant_ids": ["sup-0001"],
+      "slices": ["hata_kodu"]
+    },
+    {
+      "query_id": "q-08",
+      "query": "VPN-408 bağlantısı kopuyor sertifika sorunu",
+      "relevant_ids": ["sup-0002"],
+      "slices": ["hata_kodu"]
+    },
+    {
+      "query_id": "q-09",
+      "query": "SMTP-550 nedeniyle mail gitmiyor",
+      "relevant_ids": ["sup-0003"],
+      "slices": ["hata_kodu"]
+    },
+    {
+      "query_id": "q-10",
+      "query": "bilgsayar açılmıyo ekrana görüntü gelmiyo",
+      "relevant_ids": ["sup-0005"],
+      "slices": ["yazim_yanlisi", "olumsuzluk"]
+    },
+    {
+      "query_id": "q-11",
+      "query": "yazci çalışmıyo belgeler baskıya gitmiyo",
+      "relevant_ids": ["sup-0007"],
+      "slices": ["yazim_yanlisi", "olumsuzluk"]
+    },
+    {
+      "query_id": "q-12",
+      "query": "yapay zka destkli anlmasal arama",
+      "relevant_ids": ["doc-0006"],
+      "slices": ["yazim_yanlisi"]
+    },
+    {
+      "query_id": "q-13",
+      "query": "enfalsyonda düşüş ve hane bütçsi",
+      "relevant_ids": ["doc-0013"],
+      "slices": ["yazim_yanlisi"]
+    },
+    {
+      "query_id": "q-14",
+      "query": "Bilgisayar çalışmıyor, hiç açılmıyor",
+      "relevant_ids": ["sup-0005"],
+      "slices": ["olumsuzluk"]
+    },
+    {
+      "query_id": "q-15",
+      "query": "Yazıcı çalışmıyor, çıktı alamıyorum",
+      "relevant_ids": ["sup-0007"],
+      "slices": ["olumsuzluk"]
+    }
+  ]
+}

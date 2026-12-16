@@ -171,3 +171,10 @@ def render_linguistic():
         st.subheader("Deney Notları")
         st.text_input("Notlar", key="ling:notes", label_visibility="collapsed", max_chars=500)
         st.caption(f"{len(experiments)} deney · {3 * len(experiments)} cümle")
+        if st.button(
+            "Arama Davranışı Testi (CheckList) →",
+            key="ling:open-search-behavior",
+            width="stretch",
+        ):
+            st.session_state["workspace"] = "Arama Davranışı Testi"
+            st.rerun()

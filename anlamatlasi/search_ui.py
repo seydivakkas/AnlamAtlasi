@@ -4,7 +4,7 @@ import hashlib
 import json
 import pandas as pd
 import streamlit as st
-from .embedding import Engine, Settings
+from .embedding import Engine, Settings, clear_cached_engine, get_cached_engine
 from .search import SearchIndex, literal_search
 
 def render_literal(records):
@@ -36,9 +36,14 @@ def render_semantic(records, vectors, signature, settings, identity, selected, v
     allowed = set(ids if visible_ids is None else visible_ids)
     cache_key = "document_index:"+signature+":"+identity
     result_key = "semantic_result"
+    keep_in_memory = st.checkbox(
+        "Modeli oturum boyunca bellekte tut (hızlı ardışık sorgu)",
+        value=True,
+        key="semantic:keep-in-memory",
+    )
     if st.button("Anlamsal ara",disabled=not q.strip()):
         st.session_state.pop(result_key,None)
-        engine = Engine(settings)
+        engine = get_cached_engine(settings) if keep_in_memory else Engine(settings)
         try:
             engine.load()
             if engine.identity != identity:
@@ -56,7 +61,8 @@ def render_semantic(records, vectors, signature, settings, identity, selected, v
         except Exception as exc:
             st.error(f"Arama başarısız: {type(exc).__name__}: {exc}")
         finally:
-            engine.close()
+            if not keep_in_memory:
+                engine.close()
     result = st.session_state.get(result_key)
     if result and result[:4] == (signature,identity,q,k):
         show_results(records,[r for r in result[4] if r["row_id"] in allowed][:k], compact=compact)
