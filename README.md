@@ -11,6 +11,10 @@ Uygulama Streamlit ile çalışır. Model ağırlıkları ve bağımlılıklar h
 
 [Proje amacı ve yerli özgünlük](#proje-amacı-kapsamı-ve-yerli-özgünlük) · [Kurulum](#kurulum) · [İlk analiz](#ilk-analiz) · [Operasyonel analiz akışları](#operasyonel-analiz-ve-arama-mühendisliği-akışları) · [Ekran görüntüleri](#ekran-görüntüleri) · [Bilge entegrasyonu](#bilge-entegrasyonu) · [Doğrulama](#doğrulama) · [Lisans](#lisans)
 
+![AnlamAtlası Demo — Çevrimdışı Türkçe Embedding Araştırma ve Operasyon Platformu](docs/anlamatlasi-demo.gif)
+
+*Yukarıdaki canlı demoda temel analiz laboratuvarları ve dört operasyonel akışın tamamı gerçek `Bilge-embedding-1B` çıktılarıyla gösterilmektedir.*
+
 ![AnlamAtlası’nda gerçek Bilge vektörleriyle oluşturulan 3B UMAP haritası](docs/screenshots/08-atlas-3b.png)
 
 ## Proje amacı, kapsamı ve yerli özgünlük
